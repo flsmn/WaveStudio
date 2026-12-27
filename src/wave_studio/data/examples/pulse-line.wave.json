@@ -1,0 +1,81 @@
+{
+  "format": "wave-studio",
+  "version": 2,
+  "project": {
+    "id": "v02-pulse-line",
+    "name": "Line pulse propagation",
+    "reference_length": 1.0,
+    "detectors": [
+      {
+        "id": "screen",
+        "name": "Observation screen",
+        "start": [
+          38.0,
+          16.0
+        ],
+        "end": [
+          38.0,
+          32.0
+        ],
+        "samples": 129,
+        "settling": 24,
+        "window": 48
+      }
+    ],
+    "references": [],
+    "compute_mode": "Economical",
+    "settings": {
+      "width": 48,
+      "height": 48,
+      "dx": 0.125,
+      "courant": 0.5,
+      "border_width": 4,
+      "border_rate": 2,
+      "device": "cpu",
+      "quality": "Custom",
+      "buffer_limit_mib": 512,
+      "max_axis_cells": 4096
+    },
+    "display": {
+      "view": "Field",
+      "contrast": 1,
+      "intensity_range": 0.5,
+      "theme": "Dark",
+      "secondary_view": "Intensity",
+      "secondary_visible": false,
+      "text_scale": 1.0,
+      "field_scheme": "Classic",
+      "intensity_scheme": "Classic",
+      "probe_view": "Intensity"
+    },
+    "objects": [
+      {
+        "type": "SourceObject",
+        "id": "illumination",
+        "name": "Line pulse",
+        "start": [
+          12.0,
+          24.0
+        ],
+        "end": [
+          12.0,
+          34.0
+        ],
+        "wavelength": 2.0,
+        "amplitude": 0.2,
+        "phase": 0.0,
+        "profile": "line",
+        "time": {
+          "mode": "pulse",
+          "start_time": 8.0,
+          "duration": 32.0
+        },
+        "angle": 0,
+        "aperture": 24.0,
+        "waist_radius": 4.0,
+        "amplitude_semantics": "forcing_per_length"
+      }
+    ],
+    "assets": {}
+  }
+}

@@ -27,11 +27,34 @@ def rejection(settings,nx,ny):
     return ''
 
 
-def summary(settings,nx,ny):
-    reason=rejection(settings,nx,ny)
+def summary(settings,nx,ny,*,project=None):
+    reason=project_rejection(project,nx,ny) if project is not None else rejection(settings,nx,ny)
     if reason:return reason
-    text=(f'{nx} × {ny} · {buffer_bytes(nx,ny)/1024**2:.1f} MiB estimated numerical buffers '
+    memory=project_buffer_bytes(project,nx,ny) if project is not None else buffer_bytes(nx,ny)
+    text=(f'{nx} × {ny} · {memory/1024**2:.1f} MiB estimated numerical buffers '
           f'(budget {settings.buffer_limit_mib} MiB; {settings.max_axis_cells} cells/axis). Runtime memory is additional.')
-    if buffer_bytes(nx,ny)>DEFAULT_BUFFER_MIB*1024**2 or max(nx,ny)>DEFAULT_AXIS_CELLS:
+    if memory>DEFAULT_BUFFER_MIB*1024**2 or max(nx,ny)>DEFAULT_AXIS_CELLS:
         text+=' Large grid: allow for slower startup/steps. Pause and Reset wait for the current step.'
     return text
+
+
+def project_buffer_bytes(project,nx,ny):
+    from .project import RasterMaskObject
+    masks=[o for o in project.objects if isinstance(o,RasterMaskObject)]
+    if not masks:return buffer_bytes(nx,ny)
+    used={o.asset_hash for o in masks}
+    pixels=sum(a.width*a.height for a in project.assets if a.digest in used)
+    # Old prepared scene (13 bytes/cell), new raster, mask input/copy and
+    # bounded 64-row inverse-transform temporaries. Defaults are not raised.
+    return buffer_bytes(nx,ny)+14*nx*ny+2*pixels+64*nx*96
+
+
+def project_rejection(project,nx,ny):
+    reason=rejection(project.settings,nx,ny)
+    if reason:return reason
+    memory=project_buffer_bytes(project,nx,ny)
+    if memory>project.settings.buffer_limit_mib*1024**2:
+        return (f'Masks and preparation need {memory/1024**2:.1f} MiB estimated numerical buffers '
+                f'including the old prepared scene; budget is {project.settings.buffer_limit_mib} MiB. '
+                'Reduce the grid or adjust Resource limits. Runtime memory is additional.')
+    return ''

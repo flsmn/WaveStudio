@@ -1,0 +1,37 @@
+PHASE initial_scene_preparation
+PHASE initial_run
+PHASE one_view_economical
+PHASE maximum_decode_with_paused_solver
+PHASE aggregate_16m_preparation
+PHASE two_views_economical
+PHASE two_views_performance
+PHASE paint_history_140_transactions
+PAINT 20
+PAINT 40
+PAINT 60
+PAINT 80
+PAINT 100
+PAINT 120
+PAINT 140
+PHASE two_views_with_retained_history
+PHASE frozen_asset_budget_rejection
+PHASE history_64m_byte_eviction
+PHASE paused_source_edit
+PHASE bounded_preparation_queue
+PHASE reset_release
+PHASE active_shutdown
+{
+  "passed": true,
+  "gates": {
+    "completed": true,
+    "gui_gaps": true,
+    "pause": true,
+    "handlers": true,
+    "first_frame": true,
+    "rss": true,
+    "mps_driver": true,
+    "reset_release": true,
+    "shutdown": true
+  },
+  "error": null
+}

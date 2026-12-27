@@ -1,0 +1,9 @@
+{
+  "id": "V02-02-mask-resource-v1",
+  "source_axis": 4096,
+  "canonical_axis": 2048,
+  "working_limit_bytes": 134217728,
+  "standalone_peak_rss_limit_bytes": 402653184,
+  "scope": "Maximum PNG decode and canonical conversion in a separate Qt/numpy process; no concurrent solver, GUI latency or maximum-history certification.",
+  "rationale": "The 128 MiB working reservation includes input/QBuffer, source decoder depth, target conversion and cached-plane/result headroom. The inherited 384 MiB standalone RSS gate leaves interpreter/Qt/numpy overhead. No timing acceptance is inferred."
+}

@@ -13,22 +13,25 @@ from PySide6.QtCore import Qt,QTimer,QRectF,QStandardPaths,QByteArray,QBuffer,QI
 from PySide6.QtGui import QAction,QKeySequence,QFont
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QCheckBox,QTreeWidget,QTreeWidgetItem,QDockWidget,QSplitter,QFileDialog,QMessageBox,QDialog,QScrollArea)
 from wave_sim2d import __version__ as engine_version
-from wave_sim2d.geometry import lens_vertices
-from wave_studio.domain.project import (Project,SourceObject,MaterialObject,WallObject,LensObject,DetectorObject)
-from wave_studio.domain.history import History,change_kind
+from wave_studio import __version__ as application_version
+from wave_studio.domain.project import (Project,SourceObject,MaterialObject,WallObject,LensObject,DetectorObject,RasterMaskObject)
+from wave_studio.domain.history import History,change_kind,with_current_references
 from wave_studio.simulation.compiler import compile_project,detector_spec
 from wave_studio.simulation.lifecycle import Lifecycle,State
 from wave_studio.simulation.worker import Frame,Failure
 from wave_studio.simulation.rates import FrameRates
-from wave_studio.persistence.projects import save,load,physical_data,atomic_write
-from wave_studio.persistence.exports import export_csv
+from wave_studio.persistence.projects import save,load,physical_data,atomic_write,bounded_json,MAX_FILE_BYTES
+from wave_studio.persistence.exports import export_csv,export_metadata
 from .main_window import MainWindow as PrototypeWindow
-from .dialogs import ObjectDialog,SettingsDialog
+from .dialogs import ObjectDialog,SettingsDialog,property_fields
 from .flow_layout import FlowLayout,WrappingPanel
 from wave_studio.domain.colors import FIELD_SCHEMES,INTENSITY_SCHEMES
 from .colors import color_map
 from .strings import COMPUTE_MODE_TOOLTIP,COMPUTE_MODE_TOOLTIPS
 from .numbers import NumberBox
+from .sources import SourceTools,SOURCE_NAMES
+from .lenses import LensTools,LENS_NAMES
+from wave_studio.simulation.source_timing import source_timing,measurement_definition
 
 
 class MainWindow(PrototypeWindow):
@@ -37,8 +40,10 @@ class MainWindow(PrototypeWindow):
         self._empty_image=None
         self.history=History();self.selected=None;self.revisions={};self.profiles={}
         self.run_project=None;self.path=None;self.overlays=[];self._rebuilding=False;self._linking_ranges=False
+        self._format_notice_shown=False
         self.polygon_points=None;self.measure_points=None;self._rates=FrameRates()
         super().__init__()
+        self._startup_project_id=self.project.id;self._recovery_record=None
         self.recovery=Path(os.environ.get('WAVESTUDIO_RECOVERY_DIR',QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation)))/'recovery.wave.json'
         self.recovery_timer=QTimer(self);self.recovery_timer.timeout.connect(self._recover_save);self.recovery_timer.start(30000)
         QTimer.singleShot(150,self._offer_recovery)
@@ -59,9 +64,14 @@ class MainWindow(PrototypeWindow):
         self.action(files,'Open…',self.open_project,QKeySequence.StandardKey.Open)
         self.action(files,'Save',self.save_project,QKeySequence.StandardKey.Save)
         self.action(files,'Save as…',lambda:self.save_project(True),QKeySequence.StandardKey.SaveAs)
+        self.action(files,'Import image mask…',lambda:self.mask_tools.import_image())
         examples=files.addMenu('Examples')
-        for name in ('Double slit','Refraction','Biconvex lens'):
-            self.action(examples,name,lambda checked=False,n=name:self.open_example(n))
+        from wave_studio.examples import EXAMPLES
+        groups={}
+        for item in EXAMPLES:
+            if item.category not in groups:groups[item.category]=examples.addMenu(item.category)
+            action=self.action(groups[item.category],item.name,lambda checked=False,n=item.name:self.open_example(n))
+            action.setToolTip(item.guide)
         files.addSeparator()
         self.action(files,'Export view as PNG…',self.export_png)
         self.action(files,'Export completed profile as CSV…',self.export_profile)
@@ -71,8 +81,9 @@ class MainWindow(PrototypeWindow):
         self.undo_action=self.action(edit,'Undo',self.undo,QKeySequence.StandardKey.Undo)
         self.redo_action=self.action(edit,'Redo',self.redo,QKeySequence.StandardKey.Redo)
         add=edit.addMenu('Add')
-        for name in ('Point source','Line source','Material rectangle','Polygon','Wall','Biconvex lens','Point detector','Detector line'):
+        for name in SOURCE_NAMES+tuple(LENS_NAMES.values())+('Material rectangle','Polygon','Wall','Point detector','Detector line'):
             self.action(add,name,lambda checked=False,n=name:self.add_object(n))
+        self.action(add,'Drawing layer…',lambda:self.mask_tools.new_layer())
         self.action(edit,'Edit properties…',self.edit_selected,'Ctrl+E')
         self.action(edit,'Duplicate',self.duplicate_selected,'Ctrl+D')
         self.action(edit,'Delete',self.delete_selected,'Backspace')
@@ -92,9 +103,10 @@ class MainWindow(PrototypeWindow):
         help_menu=self.menuBar().addMenu('&Help');self.action(help_menu,'Quick guide',self.help)
         self.view.addItem('Intensity')
         panel=QWidget();side=QVBoxLayout(panel);side.setContentsMargins(12,12,12,12)
-        row=QHBoxLayout();self.add_combo=QComboBox();self.add_combo.addItems(['Point source','Line source','Material rectangle','Polygon','Wall','Biconvex lens','Point detector','Detector line']);row.addWidget(self.add_combo)
+        row=QHBoxLayout();self.add_combo=QComboBox();self.add_combo.addItems(list(SOURCE_NAMES)+list(LENS_NAMES.values())+['Material rectangle','Polygon','Wall','Point detector','Detector line']);row.addWidget(self.add_combo)
         add_button=QPushButton('+');add_button.clicked.connect(lambda:self.add_object(self.add_combo.currentText()));row.addWidget(add_button);side.addLayout(row)
         self.tree=self._make_scene_tree();side.addWidget(self.tree,1)
+        self.source_tools=SourceTools(self);self.lens_tools=LensTools(self);side.addWidget(self.source_tools.caption)
         buttons=QHBoxLayout()
         for label,slot in [('Edit',self.edit_selected),('Copy',self.duplicate_selected),('Delete',self.delete_selected)]:
             b=QPushButton(label);b.clicked.connect(slot);buttons.addWidget(b)
@@ -110,6 +122,8 @@ class MainWindow(PrototypeWindow):
         self.splitter=QSplitter(Qt.Orientation.Horizontal)
         self.splitter.addWidget(self.plot)
         self.second=pg.PlotWidget();self.second.setAspectLocked(True);self.second.setLabel('bottom','x',units='reference length');self.second.setLabel('left','y',units='reference length')
+        self.second.disableAutoRange()
+        self._range_targets={id(p.getViewBox()):p.getViewBox().targetRange() for p in (self.plot,self.second)}
         self.plot.getViewBox().sigRangeChanged.connect(lambda *args:self._sync_views(self.plot,self.second))
         self.second.getViewBox().sigRangeChanged.connect(lambda *args:self._sync_views(self.second,self.plot))
         self.second_image=pg.ImageItem(axisOrder='row-major',autoDownsample=True);self.second.addItem(self.second_image)
@@ -123,7 +137,8 @@ class MainWindow(PrototypeWindow):
         self.centralWidget().layout().itemAt(1).layout().addWidget(second_controls)
         self.plot.removeItem(self.source_marker)
         self.plot.scene().sigMouseClicked.connect(self.canvas_click)
-        measure=QWidget();ml=QVBoxLayout(measure);bar=FlowLayout()
+        measure=QWidget();ml=QVBoxLayout(measure)
+        self.measure_controls=WrappingPanel();bar=FlowLayout(self.measure_controls)
         self.detector_combo=QComboBox();self.detector_combo.currentIndexChanged.connect(self._plot_profiles);bar.addWidget(self.detector_combo)
         self.probe_view=QComboBox();self.probe_view.addItems(['Intensity','Field']);self.probe_view.setAccessibleName('Probe display quantity')
         self.probe_view.setToolTip('Intensity: mean field squared over the detector window. Field: the instantaneous signed field at the probe positions.')
@@ -135,8 +150,9 @@ class MainWindow(PrototypeWindow):
         freeze.setToolTip('Hold a completed intensity window together with the current field snapshot.')
         self.ref_combo=QComboBox();self.ref_combo.currentIndexChanged.connect(self._plot_profiles);bar.addWidget(self.ref_combo)
         self.profile_status=QLabel('No detector selected.');bar.addWidget(self.profile_status,1)
-        ml.addLayout(bar);self.profile_plot=pg.PlotWidget();self.profile_plot.setLabel('left','Relative intensity');self.profile_plot.setLabel('bottom','Position',units='reference length');self.profile_plot.addLegend();ml.addWidget(self.profile_plot)
-        self.measure_dock=QDockWidget('Measurements & references',self);self.measure_dock.setWidget(measure);self.measure_dock.setMinimumHeight(200);self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea,self.measure_dock)
+        ml.addWidget(self.measure_controls);ml.addWidget(self.source_tools.measure_note);self.profile_plot=pg.PlotWidget();self.profile_plot.setMinimumHeight(160);self.profile_plot.setLabel('left','Relative intensity');self.profile_plot.setLabel('bottom','Position',units='reference length');self.profile_plot.addLegend();ml.addWidget(self.profile_plot)
+        self.measure_scroll=QScrollArea();self.measure_scroll.setWidgetResizable(True);self.measure_scroll.setWidget(measure)
+        self.measure_dock=QDockWidget('Measurements & references',self);self.measure_dock.setWidget(self.measure_scroll);self.measure_dock.setMinimumHeight(200);self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea,self.measure_dock)
         view_menu.addAction(self.dock.toggleViewAction());view_menu.addAction(self.measure_dock.toggleViewAction())
         self.mode_combo=QComboBox();self.mode_combo.addItems(['Economical','Performance']);self.mode_combo.currentTextChanged.connect(self._mode_changed);self.centralWidget().layout().itemAt(1).layout().addWidget(self.mode_combo)
         self.mode_combo.setToolTip(COMPUTE_MODE_TOOLTIP)
@@ -162,6 +178,9 @@ class MainWindow(PrototypeWindow):
         self._organize_controls(controls,second_controls)
         self._sync_display_controls()
         self.rate_label=QLabel('0 steps/s · 0 frames/s');self.centralWidget().layout().itemAt(3).layout().addWidget(self.rate_label)
+        from .masks import MaskTools
+        self.mask_tools=MaskTools(self);side.insertWidget(4,self.mask_tools.panel)
+        self.add_combo.addItem('Drawing layer')
 
     @staticmethod
     def _control_group(*widgets):
@@ -194,7 +213,8 @@ class MainWindow(PrototypeWindow):
     def _make_scene_tree(self):
         tree=QTreeWidget();tree.setMinimumHeight(170)
         tree.setObjectName('sceneOutline')
-        tree.setHeaderLabels(['Scene (top material last)'])
+        tree.setHeaderLabels(['Scene (top material last)','Source state'])
+        tree.setColumnWidth(0,180);tree.setColumnWidth(1,95)
         tree.itemSelectionChanged.connect(self._selected)
         return tree
 
@@ -242,23 +262,34 @@ class MainWindow(PrototypeWindow):
             if hasattr(item,'translatable'): item.translatable=not running or not physical
             if hasattr(item,'getHandles'):
                 for handle in item.getHandles(): handle.setEnabled(not running or not physical)
+        if hasattr(self,'mask_tools'):self.mask_tools.refresh()
+        if hasattr(self,'source_tools'):self.source_tools.refresh()
 
     def candidate_object(self,obj):
         collection='detectors' if isinstance(obj,DetectorObject) else 'objects'
         values=getattr(self.project,collection)
         return replace(self.project,**{collection:tuple(obj if old.id==obj.id else old for old in values)})
 
-    def commit(self,candidate,history=True):
-        if candidate==self.project:return True
+    def commit(self,candidate,history=True,*,prepared=None,after=None):
+        if candidate==self.project:
+            if after:after()
+            return True
         kind=change_kind(self.project,candidate)
         if (candidate.objects,candidate.detectors)!=(self.project.objects,self.project.detectors) and candidate.settings==self.project.settings:
             candidate=replace(candidate,settings=replace(candidate.settings,quality='Custom'))
         if kind=='physical' and self.lifecycle.state==State.RUNNING:
             self.message.setText('Pause before changing the physical setup.');self._rebuild_scene();return False
+        from .masks import needs_preparation
+        if kind=='physical' and prepared is None and (needs_preparation(candidate) or needs_preparation(self.project)):
+            return self.mask_tools.prepare(candidate,history,after)
         try:
-            if kind=='physical':scene=compile_project(candidate)
+            if kind=='physical':scene=prepared if prepared is not None else compile_project(candidate)
             else:
                 candidate.validate()
+                from wave_studio.domain.resources import project_buffer_bytes
+                reserved=project_buffer_bytes(candidate,self.scene.grid.nx,self.scene.grid.ny)+self.scene.source_buffer_bytes
+                if reserved>candidate.settings.buffer_limit_mib*1024**2:
+                    raise ValueError(f'Grid and prepared source buffers need {reserved/1024**2:.1f} MiB; the numerical budget cannot be reduced below this reservation.')
                 for detector in candidate.detectors:detector_spec(detector,0).validate(self.scene.grid)
                 scene=self.scene
         except (ValueError,TypeError,OverflowError) as error:
@@ -289,26 +320,46 @@ class MainWindow(PrototypeWindow):
             self._apply_theme(candidate.display.theme)
         if kind=='display':self._draw();self._plot_profiles()
         else:self._rebuild_scene()
-        self._views_changed();self._refresh_controls();return True
+        self._views_changed();self._refresh_controls()
+        if after:after();self._refresh_controls()
+        return True
+
+    def validate_candidate(self,candidate):
+        from .masks import needs_preparation
+        if needs_preparation(candidate):
+            from wave_studio.simulation.specifications import describe_project
+            return describe_project(candidate)
+        return compile_project(candidate)
 
     def detector_specs(self):return tuple(detector_spec(d,self.revisions.get(d.id,0)) for d in self.project.detectors)
 
     def _update_grid_label(self):
         super()._update_grid_label()
+        self.warning.setText('\n'.join(self.scene.warnings))
         from wave_studio.domain.quality import estimate,wall_cell_ties
         e=estimate(self.project,self.project.settings.quality,self.project.settings.dx)
         from wave_studio.domain.resources import summary
-        self.warning.setText(self.warning.text()+'\n'+summary(self.project.settings,e.nx,e.ny))
+        self.warning.setText(self.warning.text()+'\n'+summary(self.project.settings,e.nx,e.ny,project=self.project))
         if wall_cell_ties(self.project,self.project.settings.dx):self.warning.setText(self.warning.text()+'\nA wall face crosses cell centres; the half-open tie rule can break symmetry. Apply a preset or adjust grid spacing.')
         self.warning.setText(self.warning.text()+f'\n{e.name}: {e.cells_per_wavelength:.1f} cells / shortest wavelength; predicted phase drift {e.phase_radians:.3f} rad over {e.path:.2f} reference lengths. Homogeneous stencil estimate; interfaces and concave necks need convergence checks.')
+        self.warning.setText(self.warning.text()+f'\nSource support/workspace reserve: {self.scene.source_buffer_bytes/1024**2:.2f} MiB (additional to the grid estimate).')
+        if any(isinstance(o,SourceObject) and o.profile in ('uniform','gaussian') for o in self.project.objects):
+            self.warning.setText(self.warning.text()+'\nDirectional beams: coarse continuous-field qualification remains open. Check grid convergence; quality presets are not accuracy certificates.')
+        if any(isinstance(o,LensObject) and o.geometry_version=='two_surface_v1' for o in self.project.objects):
+            self.warning.setText(self.warning.text()+'\nExtended lenses: A02-04 wave-field accuracy gates remain open. Refine grid, time step, domain and measurement windows; geometry validity is not an accuracy certificate.')
+        if self.scene.resolution_errors:self.warning.setText('RUN BLOCKED: '+'\n'.join(self.scene.resolution_errors)+'\n'+self.warning.text())
 
     def _selected(self):
         items=self.tree.selectedItems();self.selected=items[0].data(0,Qt.ItemDataRole.UserRole) if items else None
         obj=self.find_selected()
-        if obj:
-            self.properties.setText(obj.name+'\n'+'\n'.join(f'{key}: {value}' for key,value in asdict(obj).items() if key not in ('id','vertices','name')))
+        if hasattr(self,'mask_tools') and self.mask_tools.stroke is not None and (obj is None or obj.id!=self.mask_tools.stroke.mask.id):self.mask_tools.cancel_stroke()
+        if isinstance(obj,SourceObject):self.properties.setText(self.source_tools.describe(obj))
+        elif isinstance(obj,LensObject):self.properties.setText(self.lens_tools.describe(obj))
+        elif obj:
+            self.properties.setText(obj.name+'\n'+'\n'.join(f'{f.name}: {getattr(obj,f.name)}' for f in property_fields(obj) if f.name not in ('id','vertices','name')))
         else:self.properties.setText('Select an object to edit its properties.')
         self._rebuild_overlays()
+        self._plot_profiles()
 
     def find_selected(self):return next((o for o in self.project.objects+self.project.detectors if o.id==self.selected),None)
 
@@ -348,21 +399,24 @@ class MainWindow(PrototypeWindow):
         if self._rebuilding:return
         for item,_ in self.overlays:self.plot.removeItem(item)
         self.overlays=[]
+        if hasattr(self,'mask_tools'):self.mask_tools.mask_images={}
         for obj in self.project.objects+self.project.detectors:
             color='#ffce7a' if obj.id==self.selected else '#a2aaba' if isinstance(obj,WallObject) else '#a5a0ef' if isinstance(obj,DetectorObject) else '#66d7bd'
             pen=pg.mkPen(color,width=2.5 if obj.id==self.selected else 1.3)
             if isinstance(obj,WallObject):
                 roi=pg.RectROI((obj.x,obj.y),(obj.width,obj.height),pen=pen);roi.addScaleHandle((0,0),(1,1))
                 get=lambda r=roi,o=obj:replace(o,x=float(r.pos().x()),y=float(r.pos().y()),width=float(r.size().x()),height=float(r.size().y()))
-            elif isinstance(obj,(MaterialObject,LensObject)):
-                vertices=obj.vertices if isinstance(obj,MaterialObject) else lens_vertices(obj.x,obj.y,obj.radius,obj.aperture,obj.angle)
-                if isinstance(obj,LensObject):
-                    outline=pg.PlotDataItem([p[0] for p in vertices+(vertices[0],)],[p[1] for p in vertices+(vertices[0],)],pen=pen);self.plot.addItem(outline);self.overlays.append((outline,True))
-                    roi=pg.TargetItem(pos=(obj.x,obj.y),size=12,pen=pen,movable=True)
-                    get=lambda r=roi,o=obj:replace(o,x=float(r.pos().x()),y=float(r.pos().y()))
-                else:
-                    roi=pg.PolyLineROI(vertices,closed=True,pen=pen)
-                    get=lambda r=roi,o=obj:replace(o,vertices=self.roi_points(r))
+            elif isinstance(obj,RasterMaskObject):
+                self.mask_tools.draw_mask(obj)
+                roi=pg.TargetItem(pos=(obj.x,obj.y),size=12,pen=pen,movable=True)
+                get=lambda r=roi,o=obj:replace(o,x=float(r.pos().x()),y=float(r.pos().y()))
+            elif isinstance(obj,LensObject):
+                roi,get=self.lens_tools.draw(obj,pen)
+            elif isinstance(obj,MaterialObject):
+                roi=pg.PolyLineROI(obj.vertices,closed=True,pen=pen)
+                get=lambda r=roi,o=obj:replace(o,vertices=self.roi_points(r))
+            elif isinstance(obj,SourceObject) and obj.profile in ('uniform','gaussian'):
+                roi,get=self.source_tools.draw_beam(obj,pen)
             elif obj.end is not None:
                 roi=pg.LineSegmentROI([obj.start,obj.end],pen=pen)
                 get=lambda r=roi,o=obj:replace(o,start=self.roi_points(r)[0],end=self.roi_points(r)[1])
@@ -377,7 +431,7 @@ class MainWindow(PrototypeWindow):
                 roi.setAcceptedMouseButtons(Qt.MouseButton.LeftButton)
                 roi.sigClicked.connect(lambda *args,i=obj.id:QTimer.singleShot(0,lambda:self.select_object(i)))
             # Keep point grips above the hit areas of overlapping material polygons.
-            roi.setZValue(30 if obj.id==self.selected else 20 if isinstance(obj,(SourceObject,DetectorObject,LensObject)) else 10)
+            roi.setZValue(30 if obj.id==self.selected else 20 if isinstance(obj,(SourceObject,DetectorObject,LensObject,RasterMaskObject)) else 10)
             self.plot.addItem(roi);self.overlays.append((roi,not isinstance(obj,DetectorObject)))
             signal=roi.sigPositionChangeFinished if isinstance(roi,pg.TargetItem) else roi.sigRegionChangeFinished
             signal.connect(lambda *args,g=get:self._drag_finished(g))
@@ -394,12 +448,15 @@ class MainWindow(PrototypeWindow):
             QTimer.singleShot(0,lambda:self.commit(self.candidate_object(obj)))
 
     def add_object(self,name):
+        if name=='Drawing layer':self.mask_tools.new_layer();return
+        if name in SOURCE_NAMES:self.source_tools.add(name);return
+        if name in LENS_NAMES.values():self.lens_tools.add(name);return
         if name=='Polygon':
             if self.lifecycle.state==State.RUNNING:self.message.setText('Pause before drawing a material.');return
             self.polygon_points=[];self.message.setText('Click polygon vertices, then choose Edit → Finish polygon (Enter).');return
         obj={'Point source':lambda:SourceObject(start=(8,16)), 'Line source':lambda:SourceObject(name='Line source',start=(6,7),end=(6,25)), 'Material rectangle':lambda:MaterialObject(), 'Wall':lambda:WallObject(x=16,y=0,width=.5,height=12), 'Biconvex lens':LensObject, 'Point detector':lambda:DetectorObject(name='Point detector',start=(25,16),end=None,samples=1), 'Detector line':DetectorObject}[name]()
         if not isinstance(obj,DetectorObject) and self.lifecycle.state==State.RUNNING:self.message.setText('Pause before adding physical objects.');return
-        dialog=ObjectDialog(obj,lambda o:compile_project(replace(self.project,**({'detectors':self.project.detectors+(o,)} if isinstance(o,DetectorObject) else {'objects':self.project.objects+(o,)}))),self)
+        dialog=ObjectDialog(obj,lambda o:self.validate_candidate(replace(self.project,**({'detectors':self.project.detectors+(o,)} if isinstance(o,DetectorObject) else {'objects':self.project.objects+(o,)}))),self,timing_note=self.source_tools.detector_help() if isinstance(obj,DetectorObject) else None)
         if dialog.exec()==QDialog.DialogCode.Accepted:
             obj=dialog.result_object;self.selected=obj.id
             self.commit(replace(self.project,**({'detectors':self.project.detectors+(obj,)} if isinstance(obj,DetectorObject) else {'objects':self.project.objects+(obj,)})))
@@ -408,7 +465,10 @@ class MainWindow(PrototypeWindow):
         obj=self.find_selected()
         if obj is None:return
         if not isinstance(obj,DetectorObject) and self.lifecycle.state==State.RUNNING:self.message.setText('Pause to edit the physical setup.');return
-        dialog=ObjectDialog(obj,lambda o:compile_project(self.candidate_object(o)),self)
+        if isinstance(obj,RasterMaskObject):self.mask_tools.edit_mask(obj);return
+        if isinstance(obj,SourceObject):self.source_tools.dialog(obj);return
+        if isinstance(obj,LensObject):self.lens_tools.dialog(obj);return
+        dialog=ObjectDialog(obj,lambda o:self.validate_candidate(self.candidate_object(o)),self,timing_note=self.source_tools.detector_help() if isinstance(obj,DetectorObject) else None)
         if dialog.exec()==QDialog.DialogCode.Accepted:self.commit(self.candidate_object(dialog.result_object))
 
     def duplicate_selected(self):
@@ -419,7 +479,9 @@ class MainWindow(PrototypeWindow):
 
     def delete_selected(self):
         obj=self.find_selected()
-        if obj:self.commit(replace(self.project,objects=tuple(o for o in self.project.objects if o.id!=obj.id),detectors=tuple(d for d in self.project.detectors if d.id!=obj.id)))
+        if obj:
+            from wave_studio.domain.assets import prune_assets
+            self.commit(prune_assets(replace(self.project,objects=tuple(o for o in self.project.objects if o.id!=obj.id),detectors=tuple(d for d in self.project.detectors if d.id!=obj.id))))
 
     def reorder(self,direction):
         objects=list(self.project.objects)
@@ -429,20 +491,22 @@ class MainWindow(PrototypeWindow):
     def undo(self):
         if not self.history.undo_stack:return
         target=self.history.undo_stack[-1][0]
-        target=replace(target,references=self.project.references)
+        try:target=with_current_references(target,self.project)
+        except ValueError as error:self.message.setText(str(error));return
         if self.lifecycle.state==State.RUNNING and change_kind(self.project,target)=='physical':self.message.setText('Pause before undoing a physical change.');return
-        if self.commit(target,False):self.history.undo();self._refresh_controls()
+        self.commit(target,False,after=self.history.undo)
 
     def redo(self):
         if not self.history.redo_stack:return
-        target=replace(self.history.redo_stack[-1][1],references=self.project.references)
+        try:target=with_current_references(self.history.redo_stack[-1][1],self.project)
+        except ValueError as error:self.message.setText(str(error));return
         if self.lifecycle.state==State.RUNNING and change_kind(self.project,target)=='physical':self.message.setText('Pause before redoing a physical change.');return
-        if self.commit(target,False):self.history.redo();self._refresh_controls()
+        self.commit(target,False,after=self.history.redo)
 
     def settings_dialog(self):
         if self.lifecycle.state==State.RUNNING:
             self.message.setText('Pause to change the grid or device. Compute mode can be changed from Tools.');return
-        dialog=SettingsDialog(self.project,compile_project,self)
+        dialog=SettingsDialog(self.project,self.validate_candidate,self)
         if dialog.exec()==QDialog.DialogCode.Accepted:self.commit(dialog.result_project)
 
     def _draw(self):
@@ -511,7 +575,14 @@ class MainWindow(PrototypeWindow):
         self._draw()
 
     def _sync_views(self,source,target):
+        view=source.getViewBox();requested=view.targetRange()
+        previous=self._range_targets.get(id(view));self._range_targets[id(view)]=requested
         if self._linking_ranges or not self.second.isVisible():return
+        # Aspect-locked resize changes the visible range without a new camera
+        # request. Feeding a secondary resize back into the primary compounds
+        # the expansion at every dock/project layout. Explicit pan/zoom/setRange
+        # still links in either direction; layout uses the primary camera.
+        if source is self.second and requested==previous:source,target=self.plot,self.second
         self._linking_ranges=True
         try:
             view=source.getViewBox();other=target.getViewBox();ranges=view.viewRange()
@@ -525,6 +596,10 @@ class MainWindow(PrototypeWindow):
         self.commit(replace(self.project,display=replace(self.project.display,secondary_visible=visible)))
 
     def run_simulation(self):
+        if self.mask_tools.busy or self.mask_tools.stroke is not None:
+            self.message.setText('Finish or cancel scene preparation before Run.');return
+        if self.scene.resolution_errors:
+            self.message.setText('Run blocked: '+' '.join(self.scene.resolution_errors));return
         try:
             # Every accepted physical edit already prepares this exact scene.
             # Re-rasterizing millions of cells on Run/Resume blocks the GUI.
@@ -538,6 +613,7 @@ class MainWindow(PrototypeWindow):
         self._refresh_controls()
 
     def reset_simulation(self):
+        self.mask_tools.cancel()
         super().reset_simulation();self.profiles={};self.run_project=None;self._plot_profiles()
 
     def _poll(self):
@@ -546,19 +622,28 @@ class MainWindow(PrototypeWindow):
         if isinstance(result,Failure):
             self.lifecycle.fail(result.message);self.frame=None;self.profiles={};self.message.setText(result.message);self._draw();self._plot_profiles();self._refresh_controls();return
         self.frame=result
-        for key,profile in (result.profiles or {}).items():
-            if profile['measurement_revision']==self.revisions.get(key,0):
-                self.profiles[key]={**profile,'metadata':self.metadata()}
+        metadata=self.metadata()
+        for key,profile in self.current_frame_profiles().items():
+            self.profiles[key]={**profile,'measurement_definition':measurement_definition(profile),'metadata':metadata}
         self.time_label.setText(f't = {result.time:.3f} · {result.steps:,} steps')
         self._draw();self._plot_profiles()
+        self.source_tools.refresh()
         if self.lifecycle.state!=State.RUNNING or result.paused:
             self._rates.reset();self.rate_label.setText('0 steps/s · 0 frames/s')
         else:
             rate=self._rates.observe(result.steps,monotonic())
             if rate:self.rate_label.setText(f'{rate[0]:.0f} steps/s · {rate[1]:.0f} frames/s')
 
+    def current_frame_profiles(self):
+        active={d.id for d in self.project.detectors}
+        return {key:profile for key,profile in (self.frame.profiles or {}).items()
+                if key in active and profile['measurement_revision']==self.revisions.get(key,0)} if self.frame else {}
+
     def metadata(self):
-        return {'scene':physical_data(self.run_project or self.project),'scene_revision':self.lifecycle.scene_revision,'run_id':self.lifecycle.run_id,'generation':self.lifecycle.generation,'engine_version':engine_version,'grid':asdict(self.scene.grid),'dt':self.scene.grid.dt,'backend':self.frame.backend if self.frame else self.project.settings.device,'dtype':'float32','time':self.frame.time if self.frame else 0,'steps':self.frame.steps if self.frame else 0,'display_preview':bool(self.frame and self.frame.preview),'display_shape':list(self.frame.field.shape if self.frame.field is not None else self.frame.intensity.shape) if self.frame and (self.frame.field is not None or self.frame.intensity is not None) else None}
+        return {'scene':physical_data(self.run_project or self.project),'scene_revision':self.lifecycle.scene_revision,'run_id':self.lifecycle.run_id,'generation':self.lifecycle.generation,'engine_version':engine_version,'application_version':application_version,'grid':asdict(self.scene.grid),'dt':self.scene.grid.dt,'backend':self.frame.backend if self.frame else self.project.settings.device,'dtype':'float32','time':self.frame.time if self.frame else 0,'steps':self.frame.steps if self.frame else 0,'display_preview':bool(self.frame and self.frame.preview),'display_shape':list(self.frame.field.shape if self.frame.field is not None else self.frame.intensity.shape) if self.frame and (self.frame.field is not None or self.frame.intensity is not None) else None,
+                'source_timing':source_timing(self.run_project or self.project,self.scene),'source_states':list(self.frame.source_states) if self.frame else [],'source_time_reference':'run starts at t=0; carrier and envelope share retarded support delays',
+                'detectors':[{**asdict(d),'start':list(d.start),'end':list(d.end) if d.end else None} for d in self.project.detectors],
+                'measurement_windows':{key:measurement_definition(profile) for key,profile in self.current_frame_profiles().items()}}
 
     def _plot_profiles(self,*args):
         if not hasattr(self,'profile_plot'):return
@@ -567,6 +652,7 @@ class MainWindow(PrototypeWindow):
         column='field_values' if field else 'values'
         current=self.profiles.get(self.detector_combo.currentData())
         index=self.ref_combo.currentData();reference=self.project.references[index] if isinstance(index,int) and 0<=index<len(self.project.references) else None
+        self.source_tools.measurement_context(current,reference)
         def visible_key(p):
             if p is None:return None
             return (p['detector_id'],p['measurement_revision'],p['status'],p['elapsed'],p['duration'],p['sample_count'],tuple(map(tuple,p['positions'])),tuple(p.get(column,[])),p.get('field_time') if field else None)
@@ -614,13 +700,16 @@ class MainWindow(PrototypeWindow):
         if quantity=='Field' and 'field_values' not in profile:self.message.setText('This saved profile contains intensity only.');return
         path,_=QFileDialog.getSaveFileName(self,'Export '+quantity.lower(),'profile.csv','CSV (*.csv)')
         if path:
-            try:export_csv(path,deepcopy(profile),quantity=quantity);self.message.setText('Profile exported.')
+            try:export_csv(path,deepcopy(profile),quantity=quantity,assets=self.project.assets);self.message.setText('Profile exported.')
             except (OSError,ValueError) as error:self.message.setText(str(error))
 
     def write_png(self,path):
-        image=self.plot.grab().toImage();image.setText('wave-studio-metadata',json.dumps({**self.metadata(),'view':self.project.display.view,'display':asdict(self.project.display),'status':'live preview' if self.project.display.view=='Intensity' else 'snapshot'},allow_nan=False))
+        metadata=export_metadata(self.metadata(),self.project.assets)
+        metadata.update(view=self.project.display.view,display=asdict(self.project.display),status='live preview' if self.project.display.view=='Intensity' else 'snapshot')
+        image=self.plot.grab().toImage();image.setText('wave-studio-metadata',bounded_json(metadata,indent=None).decode('utf8'))
         data=QByteArray();buffer=QBuffer(data);buffer.open(QIODevice.OpenModeFlag.WriteOnly)
         if not image.save(buffer,'PNG'):raise OSError('Could not encode PNG.')
+        if data.size()>MAX_FILE_BYTES:raise ValueError('PNG export exceeds the 32 MiB file limit.')
         atomic_write(path,bytes(data))
 
     def export_png(self):
@@ -636,10 +725,12 @@ class MainWindow(PrototypeWindow):
         if choice==QMessageBox.StandardButton.Discard:self._clear_recovery(self.project.id);return True
         return False
 
-    def replace_project(self,project,path=None):
-        scene=compile_project(project)
+    def replace_project(self,project,path=None,*,prepared=None):
+        scene=prepared if prepared is not None else compile_project(project)
+        self.mask_tools.invalidate()
         self.lifecycle.reset();self.worker.submit('reset',self.lifecycle.identity)
         self.project,self.scene,self.path=project,scene,path;self.lifecycle=Lifecycle(project.id);self.frame=None;self.profiles={};self.run_project=None;self.history=History();self.revisions={};self.selected=None
+        self._format_notice_shown=False
         for widget,value in ((self.view,project.display.view),(self.theme,project.display.theme),(self.secondary_view,project.display.secondary_view),(self.mode_combo,project.compute_mode),(self.probe_view,project.display.probe_view)):
             widget.blockSignals(True);widget.setCurrentText(value);widget.blockSignals(False)
         self._sync_display_controls()
@@ -654,9 +745,7 @@ class MainWindow(PrototypeWindow):
     def open_project(self):
         path,_=QFileDialog.getOpenFileName(self,'Open experiment','','Wave Studio (*.wave.json *.json)')
         if not path:return
-        try:project=load(path)
-        except (OSError,ValueError) as error:self.message.setText(str(error));return
-        if self.confirm_discard():self.replace_project(project,Path(path))
+        self.mask_tools.open_file(path)
 
     def save_project(self,save_as=False):
         path=self.path
@@ -664,31 +753,38 @@ class MainWindow(PrototypeWindow):
             value,_=QFileDialog.getSaveFileName(self,'Save experiment','experiment.wave.json','Wave Studio (*.wave.json)')
             if not value:return False
             path=Path(value)
+        if self.project.loaded_format==1 and self.path is not None and not self._format_notice_shown:
+            QMessageBox.information(self,'Project format upgrade','This save uses Wave Studio project format 2. Wave Studio 0.1 cannot open the saved file. Use Save as to keep a separate copy of the original project.')
+            self._format_notice_shown=True
         try:save(path,self.project)
         except (OSError,ValueError) as error:self.message.setText(str(error));return False
+        self.project=replace(self.project,loaded_format=2)
         self.path=path;self.lifecycle.dirty=False;self._clear_recovery(self.project.id);self._refresh_controls();self.message.setText('Experiment saved.');return True
 
     def open_example(self,name):
-        from wave_studio.examples import example
-        if self.confirm_discard():self.replace_project(example(name))
+        from wave_studio.examples import example,example_info
+        item=example_info(name)
+        self.mask_tools.open_file(None,loader=lambda:example(name,validate_runtime=False),ready_message=item.guide)
 
     def _recover_save(self):
         if not self.lifecycle.dirty:return
-        try:self.recovery.parent.mkdir(parents=True,exist_ok=True);save(self.recovery,self.project)
+        try:
+            self.recovery.parent.mkdir(parents=True,exist_ok=True);save(self.recovery,self.project)
+            stat=self.recovery.stat();self._recovery_record=(self.project.id,stat.st_mtime_ns,stat.st_size)
         except (OSError,ValueError) as error:self.message.setText('Recovery could not be saved: '+str(error))
 
     def _clear_recovery(self,project_id):
-        # A deliberate save/discard supersedes this project's autosave only.
+        # Only delete an autosave we wrote or validated in the background.
+        # Never re-decode/compile a large recovery on the GUI thread.
         try:
-            if self.recovery.exists() and load(self.recovery).id==project_id:self.recovery.unlink()
-        except (OSError,ValueError):pass
+            if self.recovery.exists():
+                stat=self.recovery.stat()
+                if self._recovery_record==(project_id,stat.st_mtime_ns,stat.st_size):self.recovery.unlink();self._recovery_record=None
+        except OSError:pass
 
     def _offer_recovery(self):
-        if self.recovery.exists():
-            try:project=load(self.recovery)
-            except (OSError,ValueError):return
-            if QMessageBox.question(self,'Recover experiment','Restore the last automatically saved experiment?',QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No)==QMessageBox.StandardButton.Yes:
-                self.replace_project(project);self.lifecycle.dirty=True;self._refresh_controls()
+        if self.recovery.exists() and self.project.id==self._startup_project_id:
+            self.mask_tools.offer_recovery()
 
     def select_object(self,identifier):
         for index in range(self.tree.topLevelItemCount()):
@@ -696,6 +792,7 @@ class MainWindow(PrototypeWindow):
             if item.data(0,Qt.ItemDataRole.UserRole)==identifier:self.tree.setCurrentItem(item);return
 
     def canvas_click(self,event):
+        if self.mask_tools.mode.currentText()!='Select':return
         if not (self.polygon_points is not None or self.measure_points is not None):
             point=self.plot.getViewBox().mapSceneToView(event.scenePos())
             tolerance=(self.plot.viewRange()[0][1]-self.plot.viewRange()[0][0])*12/max(1,self.plot.width())
@@ -722,13 +819,12 @@ class MainWindow(PrototypeWindow):
     def start_measure(self,kind):self.measure_points=(kind,[]);self.polygon_points=None;self.message.setText('Click two endpoints.' if kind=='distance' else 'Click first point, vertex, then second point.')
 
     def help(self):
-        QMessageBox.information(self,'Wave Studio guide','Add sources, materials, walls and passive detectors from Edit → Add. Drag objects or use Edit properties for exact coordinates. Materials later in the list override earlier materials.\n\nRun starts the experiment. Pause before physical edits; only Run starts the changed setup. Step advances a paused run once. Reset clears current results and preserves references.\n\nIntensity is a live preview of relative field squared. Detector measurements settle, accumulate over a finite window, then become complete. Choose windows long enough for propagation and beating between source frequencies. Hold a completed profile as a reference; up to four are saved with the experiment. CSV always exports raw completed values.\n\nGeometry uses fixed reference lengths. The scalar 2D model has no polarization, absolute optical power or precision 3D lens prediction. Boundaries use a damped border. Quality and compute mode are independent.\n\nRecovery: one file, at most 8 MiB, every 30 seconds while modified. Project files contain setup and references, never a resumable wave field.')
+        QMessageBox.information(self,'Wave Studio guide','Add sources, materials, walls and passive detectors from Edit → Add. Drag objects or use Edit properties for exact coordinates. Materials later in the list override earlier materials. Source properties offer four profiles and Continuous/Pulse timing. Beam arrows/handles set direction and width; Gaussian dashed lines show the injection extent. Changing amplitude units needs explicit acknowledgement. Lens templates provide explicit front/back plane or spherical surfaces, signed radii and centre thickness. Legacy lenses retain their original contour.\n\nRun starts the experiment. Pause before physical edits; only Run starts the changed setup. Step advances a paused run once. Reset clears current results and preserves references.\n\nWaiting/Emitting/Finished follows simulation time; a finished pulse keeps propagating. The Measurements panel shows actual windows and pulse offsets. Detector intensity is mean u², not pulse energy or automatic transmission. Intensity view is a live preview of relative field squared. Detector measurements settle, accumulate over a finite window, then become complete. Choose windows long enough for propagation and beating between source frequencies. Hold a completed profile as a reference; up to four are saved with the experiment. CSV always exports raw completed values.\n\nGeometry uses fixed reference lengths. The scalar 2D model has no polarization, absolute optical power or precision 3D lens prediction. Boundaries use a damped border. Quality and compute mode are independent.\n\nRecovery: one file, at most 32 MiB, every 30 seconds while modified. Project files contain setup and references, never a resumable wave field.')
 
     def closeEvent(self,event):
         if not self.confirm_discard():event.ignore();return
+        self.mask_tools.shutdown()
         super().closeEvent(event)
         if event.isAccepted():
             self.recovery_timer.stop()
-            if self.recovery.exists():
-                try:self.recovery.unlink()
-                except OSError:pass
+            self._clear_recovery(self.project.id)

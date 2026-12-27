@@ -29,3 +29,12 @@ JSON envelope: `{"format":"wave-studio","version":1,"project":{...}}`; reference
 ## Configurable resource admission (dev4)
 
 `SimulationSettings.buffer_limit_mib` and `max_axis_cells` are integer per-project budgets, defaulting to 512 / 4096 for existing files. They govern both presets and Custom before preparation allocates arrays. They never alter grid selection, geometry or the stencil. Changing only budgets keeps the current run, step count and measurements; a reduction below the current requirements is rejected. Explicitly larger engine grids carry `Grid.max_axis_cells` through solver construction. Numerical buffer estimates exclude runtime/backend/rendering overhead. Run/Resume reuse the already validated prepared scene, avoiding duplicate synchronous rasterization.
+
+## Version 0.2 implementation contract
+
+[CONTRACT_0.2.md](CONTRACT_0.2.md) defines explicit source/time semantics, scalar
+directional injection, mask coordinates/assets, signed lens surfaces, format-2
+migration and resource admission. Studio 0.2.0.dev6 implements the model/file layer
+and mask editor/runtime with engine 0.2.0.dev3. The engine source/pulse API is implemented;
+its V02-04 editor integration is implemented and coarse field qualification stays open. See [PROJECT_FORMAT_2.md](PROJECT_FORMAT_2.md)
+and [MASKS.md](MASKS.md), [SOURCES.md](SOURCES.md). All format-2 models now execute. Shared lens geometry/editor integration is implemented in [LENSES.md](LENSES.md); A02-04 wave-field qualification remains open.

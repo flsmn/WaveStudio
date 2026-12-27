@@ -1,0 +1,123 @@
+{
+  "format": "wave-studio",
+  "version": 2,
+  "project": {
+    "id": "0b65991b-a7f7-46a1-895a-dc14f452534d",
+    "name": "Integrated resource scene",
+    "reference_length": 1.0,
+    "detectors": [
+      {
+        "id": "9680c0e7-d24b-4c08-b035-d1f0a5916b07",
+        "name": "Detector line",
+        "start": [
+          25,
+          12
+        ],
+        "end": [
+          25,
+          20
+        ],
+        "samples": 161,
+        "settling": 2,
+        "window": 4
+      }
+    ],
+    "references": [],
+    "compute_mode": "Economical",
+    "settings": {
+      "width": 32,
+      "height": 32,
+      "dx": 0.03125,
+      "courant": 0.5,
+      "border_width": 3,
+      "border_rate": 2,
+      "device": "mps",
+      "quality": "Custom",
+      "buffer_limit_mib": 512,
+      "max_axis_cells": 4096
+    },
+    "display": {
+      "view": "Field",
+      "contrast": 0.25,
+      "intensity_range": 0.0002,
+      "theme": "Dark",
+      "secondary_view": "Intensity",
+      "secondary_visible": false,
+      "text_scale": 1.0,
+      "field_scheme": "Classic",
+      "intensity_scheme": "Classic",
+      "probe_view": "Intensity"
+    },
+    "objects": [
+      {
+        "type": "SourceObject",
+        "id": "259ad370-1b62-4de5-aaed-251cc4188b5b",
+        "name": "Point source",
+        "start": [
+          6,
+          16
+        ],
+        "end": null,
+        "wavelength": 1,
+        "amplitude": 1.0,
+        "phase": 0.0,
+        "profile": "gaussian",
+        "time": {
+          "mode": "pulse",
+          "start_time": 8,
+          "duration": 16
+        },
+        "angle": 0.0,
+        "aperture": 8.0,
+        "waist_radius": 2,
+        "amplitude_semantics": "incident_field"
+      },
+      {
+        "type": "LensObject",
+        "id": "8125ad04-b755-4cf4-a334-b3619065b971",
+        "name": "Biconvex lens",
+        "x": 20,
+        "y": 16,
+        "radius": null,
+        "aperture": 8.0,
+        "angle": 0,
+        "refractive_index": 1.5,
+        "damping_rate": 0,
+        "geometry_version": "two_surface_v1",
+        "shape": "plano_convex",
+        "thickness": 2.0,
+        "front": {
+          "kind": "plane",
+          "radius": null
+        },
+        "back": {
+          "kind": "spherical",
+          "radius": -12.0
+        }
+      },
+      {
+        "type": "RasterMaskObject",
+        "id": "c3b0a9b2-c50c-4bb2-a353-a06fdf0da5ff",
+        "name": "Imported mask",
+        "asset_hash": "23f2822d1f17d3895a3643ac90ee8813b00ca2b5f6fef37c732d1af9b06d0b36",
+        "x": 22.0,
+        "y": 16.0,
+        "width": 8.0,
+        "height": 8.0,
+        "angle": 0.0,
+        "mode": "material",
+        "refractive_index": 1.5,
+        "damping_rate": 0.0,
+        "lock_aspect": false
+      }
+    ],
+    "assets": {
+      "23f2822d1f17d3895a3643ac90ee8813b00ca2b5f6fef37c732d1af9b06d0b36": {
+        "width": 2048,
+        "height": 2048,
+        "encoding": "bitpack-zlib-base64-v1",
+        "payload": "eJztwYEAAAAAwyB/6t3gBFUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfANBwHeJ"
+      }
+    }
+  }
+}

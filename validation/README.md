@@ -1,6 +1,6 @@
 # Application checks and selected evidence
 
-Application source is `0.1.0`, paired with engine `0.1.0.dev5`. Regression tests, native workflow checks, numerical validation, performance measurements and human accessibility acceptance have different scopes. Their outcomes must not be conflated. Current open work is maintained in [ROADMAP.md](../docs/ROADMAP.md).
+Application source is `0.2.0.dev6`, paired with engine `0.2.0.dev3`. Regression tests, native workflow checks, numerical validation, performance measurements and human accessibility acceptance have different scopes. Their outcomes must not be conflated. Current open work is maintained in [ROADMAP.md](../docs/ROADMAP.md).
 
 ## Run checks
 
@@ -9,6 +9,9 @@ From the application repository with the development environment activated:
 ```sh
 python -m pytest tests ../WaveSimulator2D/tests -q
 python -m wave_studio --check-workflow local-results/workflow
+python -m wave_studio --check-source-workflow local-results/source-workflow
+python -m wave_studio --check-lens-workflow local-results/lens-workflow
+python scripts/run_v02_suite.py --output-dir local-results/v02-06-native
 python -m wave_studio --check-performance local-results/performance --performance-case two_views_performance --performance-warmup 15 --performance-seconds 30 --accessibility-for-check
 python scripts/check_balanced_resources.py --output-dir local-results/balanced
 ```
@@ -40,3 +43,54 @@ Frozen acceptance criteria are preserved in [MAC_ACCEPTANCE_PLAN.md](plans/MAC_A
 - Promote only useful results with version pair, hardware/context, scope and provenance. Preserve failures when they remain relevant; never loosen a criterion after observing a failure.
 - Small deterministic inputs belong under `tests/fixtures/`. Tests must not require full historical reports or imply that reading a stored PASS reruns a physical experiment.
 - Do not rewrite Git history: the engine's original-recurrence comparison needs historical commits.
+
+## Version 0.2 foundation
+
+[V02-00 evidence](V02_00_RESULTS.md) records the directional CPU pilot, retained
+underresolved failure, pulse-bandwidth cutoff, target allocation probe and
+combined source regression. [CONTRACT_0.2.md](../docs/CONTRACT_0.2.md) and the
+[frozen qualification policy](plans/V02_ACCEPTANCE_V1.md) define later product
+acceptance; these foundation results do not qualify unimplemented editor tools,
+Gaussian profiles, lens references or native decoder/solver/GUI integration.
+
+## Version 0.2 model and persistence
+
+[V02-01 evidence](V02_01_RESULTS.md) records 175 source regressions, exact v1
+prepared-array compatibility, shared assets/reference exports, hostile-input
+checks and the offscreen Qt/worker workflow. [PROJECT_FORMAT_2.md](../docs/PROJECT_FORMAT_2.md)
+documents the public model/file APIs and the explicit staged runtime boundary.
+
+## Version 0.2 mask tools
+
+[V02-02 evidence](V02_02_RESULTS.md) records 199 regressions, native programmatic
+paint/import/offline reopen, identical CPU fields, CPU/MPS comparison and a
+separate maximum decoder resource probe. [Mask documentation](../docs/MASKS.md)
+includes guards and reproducible commands. Subsequent integrated resource observations are recorded in V02-06 below;
+human/AX and new-bundle acceptance remain open.
+
+## Version 0.2 engine sources
+
+[V02-03 evidence](V02_03_RESULTS.md) records shared pulse timing, sparse directional
+sources, independent angular/Green references, numerical admission equivalence
+and native CPU/MPS comparisons for all eight profile/time combinations. Failed
+coarse continuous-field gates remain recorded and open; source editor integration
+remains V02-04. Runners and precise API constraints are documented in
+[SOURCES_0.2.md](../../WaveSimulator2D/docs/SOURCES_0.2.md).
+
+V02-04 source-editor implementation and scoped regression/native evidence: [V02_04_RESULTS.md](V02_04_RESULTS.md). The V02-03 numerical gate remains open.
+
+V02-05 shared lens geometry/editor and retained independent optical failures: [V02_05_RESULTS.md](V02_05_RESULTS.md).
+
+## Version 0.2 integrated acceptance
+
+[V02-06 results](V02_06_RESULTS.md) combine the 12 new packaged experiments with
+the three unchanged classics, current native CPU/MPS workflows and a separate
+maximum-mask/history/source/two-view resource run. The
+[frozen integrated policy](plans/v02-integrated-v1.json) retains the existing
+interaction/memory limits. [Selected evidence](results/v02-06/manifest.json)
+records current source/data/test identity and retained failed/debug runs.
+Independent field studies are reused with checked hashes and equivalence bridges;
+they are not presented as freshly repeated. The A02 ledger keeps mandatory
+source/lens failures and deferred accessibility/package scopes open.
+
+- [V02-07 candidate packaging and remaining acceptance](V02_07_RESULTS.md)

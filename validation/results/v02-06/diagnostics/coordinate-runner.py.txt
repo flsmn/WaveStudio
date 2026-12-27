@@ -1,0 +1,14 @@
+from wave_studio.ui.masks import MaskTools
+from wave_studio.integrated_checks import run_integrated_workflow
+import numpy as np
+old_begin=MaskTools.begin_stroke;old_move=MaskTools.move_stroke;old_end=MaskTools.end_stroke
+def begin(self,point):
+ r=old_begin(self,point);print('DEBUG BEGIN',point,'last',self.stroke and self.stroke.last,'range',self.window.plot.getViewBox().viewRange(),'size',self.window.plot.viewport().size(),flush=True);return r
+def move(self,point):
+ r=old_move(self,point)
+ if self.stroke:print('DEBUG MOVE',point,'changed',np.count_nonzero(self.stroke.pixels!=self.stroke.original.to_array()),flush=True)
+ return r
+def end(self):
+ print('DEBUG END',self.stroke and self.stroke.last,flush=True);return old_end(self)
+MaskTools.begin_stroke=begin;MaskTools.move_stroke=move;MaskTools.end_stroke=end
+raise SystemExit(run_integrated_workflow('local-results/v02-06/coordinate-debug'))

@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-19",
+  "scope": "V02-01 source model/persistence; offscreen Qt workflow, not native/bundle/physics acceptance",
+  "source_pair": {
+    "wave_studio": "0.2.0.dev1",
+    "wave_simulator_2d": "0.1.0.dev5"
+  },
+  "studio_git_base": "41ae6d07bc99045cc899f1e636725231687c8591",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "regression": {
+    "passed": 175,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 37.68,
+    "command": "QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests ../WaveSimulator2D/tests -q --junitxml=local-results/v02-01/pytest.xml"
+  },
+  "workflow": {
+    "passed": true,
+    "command": "QT_QPA_PLATFORM=offscreen .venv/bin/python -m wave_studio --check-workflow local-results/v02-01/workflow-final"
+  },
+  "source_sha256": {
+    "pyproject.toml": "1d48b47a733f18919c9bc4bc967101a86c79a9ce4cc9966afcfd555325cae661",
+    "src/wave_studio/__init__.py": "20a69617297ef86b8bd755ca2e592b916ee5f9f8f9a620aff98645cb7dc84920",
+    "src/wave_studio/domain/project.py": "5ab0779c60c1c9d24918060444fccd7888b24582bd194c01236f7504161ba704",
+    "src/wave_studio/domain/assets.py": "67e8fafe3f80ea870fc82212fe171998aabc9e239b18f0026b2c626350880052",
+    "src/wave_studio/domain/profiles.py": "d1c4c907db831bf40ac0c083a9b6feb6dcac5c44b066980c898e9ad0b6dded54",
+    "src/wave_studio/domain/history.py": "f3c608a82bbef775e6def634d69bd9ef5e4580f2f82a0d4a4ddb885b95bab69f",
+    "src/wave_studio/persistence/projects.py": "6d7768768e9f9724a48c67d7aef72bbac335a8bc66c697c13de5d8b46d9876d3",
+    "src/wave_studio/persistence/mask_assets.py": "e339646d78a23780261e34df51e87c91d0f1aa7b9e8aed8f1488698e2e80ae0e",
+    "src/wave_studio/persistence/exports.py": "f32bcd0b4512183620d91329844176cef6ac232c3ce5ef6a2dc248a1650bbfab",
+    "src/wave_studio/simulation/specifications.py": "001627c6ed4d850a59490c08b9fef2ce9fd5042eb767ba5acaa3bc296ba54138",
+    "src/wave_studio/simulation/compiler.py": "40e38802b4b577c2ca8c902ef48796a98a0aaf4220a3158edc75fef72adcd51a",
+    "src/wave_studio/ui/editor.py": "adf780c9f66fac18f770384d9fb969a0ba9605b359965e0bd7aa73e5e4c3397f",
+    "src/wave_studio/ui/dialogs.py": "3042ba9b42502c08200b825d1fec9928545329fffd3270c9e72061904ebaab00",
+    "tests/test_format2.py": "0c8bf53ecaa4712a53552ada6cec20aaf451ec122812fc9b316c8d38f2d2e05c",
+    "tests/test_editor_regressions.py": "c0242a9ab81784aeccf55c877ad24686891d08ee6266e7f9f919d5578ab92a2e"
+  },
+  "reports": {
+    "pytest.xml": "9eaa1836104a8bce2abbdeea4656d2a4448d60ea03f552f8f7446eea34abaa8f",
+    "workflow-results.json": "80830774576f8b1908b8df0b651abbd80e3fe009fc27b9852a5927f1681f188a"
+  }
+}

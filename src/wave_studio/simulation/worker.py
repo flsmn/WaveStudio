@@ -23,6 +23,7 @@ class Frame:
     backend: str = "cpu"
     paused: bool = False
     preview: bool = False
+    source_states: tuple[str, ...] = ()
 
 
 def display_snapshot(tensor,max_axis=None):
@@ -70,10 +71,18 @@ class SimulationWorker(QThread):
         self._commands = deque()
         self._closing = False
         self._reset_identity = None
+        self._resource_reservation = (0,0)
         self.activity = RunActivity()
 
     def reset_completed(self,identity):
         with self._condition:return self._reset_identity==identity
+
+    def resource_reservation(self):
+        """Scalar allocation reservation only; no solver/tensor crosses threads."""
+        with self._condition:return self._resource_reservation
+
+    def _reserve(self,cells=0,sources=0):
+        with self._condition:self._resource_reservation=(cells,sources)
 
     def submit(self,action,identity,scene=None,device='cpu'):
         with self._condition:
@@ -92,7 +101,7 @@ class SimulationWorker(QThread):
 
     def run(self):
         try:self._run()
-        finally:self._end_work()
+        finally:self._reserve();self._end_work()
 
     def _begin_work(self):
         if self.activity.supported and hasattr(QThread,'QualityOfService'):
@@ -116,7 +125,7 @@ class SimulationWorker(QThread):
             intensity=None
             if 'Intensity' in views:
                 intensity=display_snapshot(sim.measurements.intensity,limit)
-            self.latest.put(Frame(identity,sim.t,sim.steps,display_snapshot(sim.u,limit) if 'Field' in views else None,intensity,sim.measurements.results(),str(sim.device),not running,preview))
+            self.latest.put(Frame(identity,sim.t,sim.steps,display_snapshot(sim.u,limit) if 'Field' in views else None,intensity,sim.measurements.results(),str(sim.device),not running,preview,sim.source_statuses()))
         while True:
             with self._condition:
                 while not self._closing and not self._commands and not running:
@@ -131,6 +140,7 @@ class SimulationWorker(QThread):
                         self._begin_work()
                         sim = None  # release old backend state before allocating a new one
                         prepared,specs=(scene if isinstance(scene,tuple) else (scene,()))
+                        self._reserve(prepared.grid.nx*prepared.grid.ny,prepared.source_buffer_bytes)
                         sim = WaveSimulator2D.from_scene(prepared,device=device)
                         sim.measurements.configure(specs,0,field=sim.u)
                         running = True
@@ -148,6 +158,7 @@ class SimulationWorker(QThread):
                         self._end_work()
                         was_mps=sim is not None and sim.device.type=='mps'
                         running, sim = False, None
+                        self._reserve()
                         self.latest.take()
                         if was_mps:torch.mps.empty_cache()
                         with self._condition:self._reset_identity=identity
@@ -185,6 +196,7 @@ class SimulationWorker(QThread):
             except Exception as error:
                 self._end_work()
                 running, sim = False, None
+                self._reserve()
                 self.latest.put(Failure(identity,str(error) or type(error).__name__))
         was_mps=sim is not None and sim.device.type=='mps'
         sim = None

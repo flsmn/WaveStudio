@@ -1,0 +1,186 @@
+{
+  "format": "wave-studio",
+  "version": 2,
+  "project": {
+    "id": "0b65991b-a7f7-46a1-895a-dc14f452534d",
+    "name": "Integrated resource scene",
+    "reference_length": 1.0,
+    "detectors": [
+      {
+        "id": "9680c0e7-d24b-4c08-b035-d1f0a5916b07",
+        "name": "Detector line",
+        "start": [
+          25,
+          12
+        ],
+        "end": [
+          25,
+          20
+        ],
+        "samples": 161,
+        "settling": 2,
+        "window": 4
+      }
+    ],
+    "references": [],
+    "compute_mode": "Performance",
+    "settings": {
+      "width": 32,
+      "height": 32,
+      "dx": 0.03125,
+      "courant": 0.5,
+      "border_width": 3,
+      "border_rate": 2,
+      "device": "mps",
+      "quality": "Custom",
+      "buffer_limit_mib": 512,
+      "max_axis_cells": 4096
+    },
+    "display": {
+      "view": "Field",
+      "contrast": 0.25,
+      "intensity_range": 0.0002,
+      "theme": "Dark",
+      "secondary_view": "Intensity",
+      "secondary_visible": true,
+      "text_scale": 1.0,
+      "field_scheme": "Classic",
+      "intensity_scheme": "Classic",
+      "probe_view": "Intensity"
+    },
+    "objects": [
+      {
+        "type": "SourceObject",
+        "id": "259ad370-1b62-4de5-aaed-251cc4188b5b",
+        "name": "Point source",
+        "start": [
+          6,
+          16
+        ],
+        "end": null,
+        "wavelength": 1,
+        "amplitude": 1.0,
+        "phase": 0.0,
+        "profile": "gaussian",
+        "time": {
+          "mode": "pulse",
+          "start_time": 8,
+          "duration": 16
+        },
+        "angle": 0.0,
+        "aperture": 8.0,
+        "waist_radius": 2,
+        "amplitude_semantics": "incident_field"
+      },
+      {
+        "type": "RasterMaskObject",
+        "id": "e2095544-9a50-4aee-ab2b-122ed448f49c",
+        "name": "Aggregate material 1",
+        "asset_hash": "caf97c5cd763f2e1249563e06e06ca5020ec91d633154e352f4e3a5a2dfc8f0e",
+        "x": 20,
+        "y": 16,
+        "width": 8,
+        "height": 8,
+        "angle": 0.0,
+        "mode": "material",
+        "refractive_index": 1.1,
+        "damping_rate": 0.0,
+        "lock_aspect": true
+      },
+      {
+        "type": "RasterMaskObject",
+        "id": "62460e09-8418-412f-b74d-9b03b8a64c2f",
+        "name": "Aggregate material 2",
+        "asset_hash": "566764f661f414d64370c9245f04478713923f24b3a580e4fc7bfbc8fe7da203",
+        "x": 21,
+        "y": 16,
+        "width": 8,
+        "height": 8,
+        "angle": 0.0,
+        "mode": "material",
+        "refractive_index": 1.1500000000000001,
+        "damping_rate": 0.0,
+        "lock_aspect": true
+      },
+      {
+        "type": "RasterMaskObject",
+        "id": "393634e0-5ed7-497c-a633-baa0ed09aadc",
+        "name": "Aggregate material 3",
+        "asset_hash": "e958d2cc195aa94f8bdd61fb7905a2bebc634adc385b9731a4382fe57822da72",
+        "x": 22,
+        "y": 16,
+        "width": 8,
+        "height": 8,
+        "angle": 0.0,
+        "mode": "material",
+        "refractive_index": 1.2000000000000002,
+        "damping_rate": 0.0,
+        "lock_aspect": true
+      },
+      {
+        "type": "RasterMaskObject",
+        "id": "2ede32c4-9678-4321-9545-5eed75769f44",
+        "name": "Aggregate material 4",
+        "asset_hash": "dc37a451dbe93603a8ae987bae82b8e44ff66524cfe804be77c93cebd9a4c0cb",
+        "x": 23,
+        "y": 16,
+        "width": 8,
+        "height": 8,
+        "angle": 0.0,
+        "mode": "material",
+        "refractive_index": 1.25,
+        "damping_rate": 0.0,
+        "lock_aspect": true
+      },
+      {
+        "type": "LensObject",
+        "id": "8125ad04-b755-4cf4-a334-b3619065b971",
+        "name": "Biconvex lens",
+        "x": 20,
+        "y": 16,
+        "radius": null,
+        "aperture": 8.0,
+        "angle": 0,
+        "refractive_index": 1.5,
+        "damping_rate": 0,
+        "geometry_version": "two_surface_v1",
+        "shape": "plano_convex",
+        "thickness": 2.0,
+        "front": {
+          "kind": "plane",
+          "radius": null
+        },
+        "back": {
+          "kind": "spherical",
+          "radius": -12.0
+        }
+      }
+    ],
+    "assets": {
+      "566764f661f414d64370c9245f04478713923f24b3a580e4fc7bfbc8fe7da203": {
+        "width": 2000,
+        "height": 2000,
+        "encoding": "bitpack-zlib-base64-v1",
+        "payload": "eJztz0ENADAIADH8mx4W9jyS1kFnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAfy/J3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3Nzc3Nzc3Nzc3NzcvMfc3Nzc3Nzc3Nzc3Ny8x9zc3Nzc3Nzc3Nzc3LzH3NwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuGgBbbjc6Q=="
+      },
+      "e958d2cc195aa94f8bdd61fb7905a2bebc634adc385b9731a4382fe57822da72": {
+        "width": 2000,
+        "height": 2000,
+        "encoding": "bitpack-zlib-base64-v1",
+        "payload": "eJztzzEBAAAIwCD7l9YY7oAGzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAySaZm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubm5v3mJubm5ubm5ubm5ubm/eYm5ubm5ubm5ubm5ub95ibm5ubm5ubm5ubAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8Oi40v/A=="
+      },
+      "dc37a451dbe93603a8ae987bae82b8e44ff66524cfe804be77c93cebd9a4c0cb": {
+        "width": 2000,
+        "height": 2000,
+        "encoding": "bitpack-zlib-base64-v1",
+        "payload": "eJztzwERADAIACH7l541fic0YAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBbXpK5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5OQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPCDBeQ4gwA="
+      },
+      "caf97c5cd763f2e1249563e06e06ca5020ec91d633154e352f4e3a5a2dfc8f0e": {
+        "width": 2000,
+        "height": 2000,
+        "encoding": "bitpack-zlib-base64-v1",
+        "payload": "eJztzwENAAAIwCD7l9Yan4MGzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/bJK5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5ubm5uXmPubm5ubm5ubm5ubm5eY+5ubm5ubm5ubm5ubl5j7m5ubm5ubm5OQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBwirmJ5Q=="
+      }
+    }
+  }
+}

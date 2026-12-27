@@ -1,0 +1,858 @@
+{
+  "date": "2026-10-20",
+  "application_version": "0.2.0.dev6",
+  "engine_version": "0.2.0.dev3",
+  "hardware": "Apple M1 / 8 GiB / macOS 27.0.1 arm64",
+  "studio_git_base": "41ae6d07bc99045cc899f1e636725231687c8591",
+  "engine_git_base": "6d2c9dc93662a0de1c141237a75410ef12c834f8",
+  "scope": "Source acceptance, native Cocoa CPU/MPS functional workflows and native-exec integrated resources; inherited Balanced pump. Retained independent physics verified by hash/bridges, not rerun. No human/AX or bundle acceptance.",
+  "source_sha256": {
+    "WaveStudio/src/wave_studio/__init__.py": "ef22b332c7fd1d224e2cfa3da550a3df7020b917639f9a721e1c022f482ca66c",
+    "WaveStudio/src/wave_studio/__main__.py": "36b5a27d5d539a7c38f378c1e12a10d3f14f453cb2d1fbc31668bc85d5319d9c",
+    "WaveStudio/src/wave_studio/app.py": "023afb7c15f85e196e6e6d6d35a7b147aa68eb1fdd4da20d2e6d961b66f810b0",
+    "WaveStudio/src/wave_studio/checks.py": "9e12661b206f1325cbe69f755f9dd7c2c4dc11a372f37b49a83ead54129d3e2d",
+    "WaveStudio/src/wave_studio/domain/__init__.py": "0dec3da80e585b3b524b2d9870a0f00d1a06299bd6add3c063f8c9a9c3705e9e",
+    "WaveStudio/src/wave_studio/domain/assets.py": "67e8fafe3f80ea870fc82212fe171998aabc9e239b18f0026b2c626350880052",
+    "WaveStudio/src/wave_studio/domain/colors.py": "4098ab19298d2f0c5bbde9e021fb82a7e4024eeeea9301ff450b104aadedfb14",
+    "WaveStudio/src/wave_studio/domain/history.py": "f3c608a82bbef775e6def634d69bd9ef5e4580f2f82a0d4a4ddb885b95bab69f",
+    "WaveStudio/src/wave_studio/domain/painting.py": "c8363e18453422e974bc905ac8b25c541a65de9f877ca42df38fb4e3437f8962",
+    "WaveStudio/src/wave_studio/domain/profiles.py": "b5b02625dee106f33ebd7b7f69d109a63ebac6fdd5492b1a5570d78481db8732",
+    "WaveStudio/src/wave_studio/domain/project.py": "3ea3327f8c501276e83a4c2307e7f535b4a3f82c3306291809b49024d95055d5",
+    "WaveStudio/src/wave_studio/domain/quality.py": "19f703fecb1e8afb2a606007ab6f8ac5923d7e9921df38e55b17ee77806b62f2",
+    "WaveStudio/src/wave_studio/domain/resources.py": "79c858025b78bd802af5272fed7256a3aa92e7fa6b80e3caaa8b561b0958c294",
+    "WaveStudio/src/wave_studio/examples.py": "9dde34b71ea6ab9b420b0ac44050631de49d82dd8c155b95aadfaa51e10d26fe",
+    "WaveStudio/src/wave_studio/integrated_checks.py": "d0566235a7be9c3a714d64f961cff327c42d7550975b9b2654e7b15fdfca73b7",
+    "WaveStudio/src/wave_studio/integrated_resources.py": "9fdd345efb2f87aaa2582b16c97c6b6bcb3da0f985845d6237cf94271c658b85",
+    "WaveStudio/src/wave_studio/lens_checks.py": "315f5502c0297b336ea9ada5314015c11b54338140ca561cd6f7e55278f67b9b",
+    "WaveStudio/src/wave_studio/mask_checks.py": "ed6a56918794d3f98e89718d8a853eba3353f800796afd6701d2f751c5febde2",
+    "WaveStudio/src/wave_studio/performance.py": "bd5e0fbcdaf577a821d0f86151d3c483f16ab777faaac63bfb3b18089003310b",
+    "WaveStudio/src/wave_studio/persistence/__init__.py": "7be882dda1190dbb25e3291dceabac2d2d85ea61115db5a825e5d5f016baeee3",
+    "WaveStudio/src/wave_studio/persistence/exports.py": "f32bcd0b4512183620d91329844176cef6ac232c3ce5ef6a2dc248a1650bbfab",
+    "WaveStudio/src/wave_studio/persistence/image_import.py": "ef4475b20b858f589c7fb84cdb2b1f6729d29060a86c85cbb31b8c2bb08872a5",
+    "WaveStudio/src/wave_studio/persistence/mask_assets.py": "e339646d78a23780261e34df51e87c91d0f1aa7b9e8aed8f1488698e2e80ae0e",
+    "WaveStudio/src/wave_studio/persistence/projects.py": "fddda382ed19557a0dd1ec28cbfdd346300ed9393c0c964d5fdb7d700fedbb64",
+    "WaveStudio/src/wave_studio/simulation/__init__.py": "fde94fda7314e5fb59e5b2eb2a673606be1db9fd625f56fecdb1a90c3d5414ad",
+    "WaveStudio/src/wave_studio/simulation/activity.py": "fd57bdc056455140b4ca42f73df484e50297361f9f819f07e1da65ae43e95752",
+    "WaveStudio/src/wave_studio/simulation/compiler.py": "fb2991e622eb55cb587dde087fa6c300e9cf66ef7ed3605e0a843a04aa327a02",
+    "WaveStudio/src/wave_studio/simulation/lifecycle.py": "b7db20808db5278621c2699a3f1a120387a8249021da17dbd4e896b4e3d46bfe",
+    "WaveStudio/src/wave_studio/simulation/preparation.py": "40f4d3933d31200773c53d84e0834f19762f5dd65d3cc53d86879bdc012e24a0",
+    "WaveStudio/src/wave_studio/simulation/rates.py": "c5d1327c15e276dc8b59e40c4531e0fa52b72619513c6a2064b6972c8b87e8d2",
+    "WaveStudio/src/wave_studio/simulation/source_timing.py": "95532fc5a7df94e58700da6aec715c5ec473000009355fa05c76761a071712e1",
+    "WaveStudio/src/wave_studio/simulation/specifications.py": "9dd4dcd772744972d02feeee07b922319c1b209fb59754473534b0d3734f0568",
+    "WaveStudio/src/wave_studio/simulation/worker.py": "8d25c138efffab8ebd422cd9d539fc63975810b59f300325f03ccf01e5940b12",
+    "WaveStudio/src/wave_studio/source_checks.py": "fc1e0fca4a007e7cae2e9eb900221429811e24918dff50eb82f62fdae50313fc",
+    "WaveStudio/src/wave_studio/ui/__init__.py": "368ec4058bbe09e180abd9b6f3303a13a439dc7877a3a9d283a7e93aeaecdac8",
+    "WaveStudio/src/wave_studio/ui/colors.py": "85ac2802b853cb72ab65b39fa6fbe1de4edf5b20429b9c61eb31627a723df57e",
+    "WaveStudio/src/wave_studio/ui/dialogs.py": "51a5ad1b578a01d5920b5c74767452e595d7fb937b53e34f9f406c2f8a3d1474",
+    "WaveStudio/src/wave_studio/ui/editor.py": "b9ae0de3dc2fb2f7cb2eb03f6c0ac4959e92f634bc8e3977719840c5b51af3f8",
+    "WaveStudio/src/wave_studio/ui/flow_layout.py": "073f60eba791834d6540b04d88f6cc1dfac9c7a0b65828a735ede462c46294f5",
+    "WaveStudio/src/wave_studio/ui/lens_dialog.py": "c55fac02125f4f37e9699ba725d14cf5765e39102ae70ce3a90895b15070665b",
+    "WaveStudio/src/wave_studio/ui/lenses.py": "d876b971d7fc812faa679259631b2c51f7b11f40e19740db8330f73bd76ed90b",
+    "WaveStudio/src/wave_studio/ui/main_window.py": "70af8690fcce4a3832bb0764c0afff3651da0299e8dc153d4bebd50303b84b0d",
+    "WaveStudio/src/wave_studio/ui/mask_dialogs.py": "4ef90ec86001a3e130e50dce1095a5bda51bfc96d2d6af8d580067dc615642a7",
+    "WaveStudio/src/wave_studio/ui/masks.py": "7991b8d675b54c84bb4984f75ec0d804e050c240aeb0af358b8f0adf81341270",
+    "WaveStudio/src/wave_studio/ui/numbers.py": "29a42443835c429d247e6c4a8d87ab5165bbb2661f953fe7e4dc6fe98e28f3da",
+    "WaveStudio/src/wave_studio/ui/source_dialog.py": "7b2e0c3ae856689818db23aeee7f34ec592ea3534ac8e381cbb20af6fc4a8e7d",
+    "WaveStudio/src/wave_studio/ui/sources.py": "9f9f90cc57931997552847ed9c390f4737a7a7de6ee36e7a85f021449e5fabf2",
+    "WaveStudio/src/wave_studio/ui/strings.py": "6cbc1ec259a0a6193d92a46925ca2dde794846b3b299d9cf9faf6e0be29b2e0e",
+    "WaveStudio/src/wave_studio/validation_support.py": "55d3a202027e5b896b67cec2e047689e220d864b229b467fb039025f604a24de",
+    "WaveStudio/src/wave_studio/data/examples/biconvex-lens.wave.json": "1b2b3129d9e6be1e7783462a2a924692185a33cd0fda3f7600e673687e7ac690",
+    "WaveStudio/src/wave_studio/data/examples/double-slit.wave.json": "a5edb4821738141032c4e4f11efd8b42077151c76ef17c022f83c8663a7180f1",
+    "WaveStudio/src/wave_studio/data/examples/gaussian-beam.wave.json": "5088f1c7017c2156757f1667728e401649cdb9e2884739a8473787daf635ea26",
+    "WaveStudio/src/wave_studio/data/examples/lens-biconcave.wave.json": "538bf6914616597a8adbe49efe7d7b2ab2ecaf20943d5f2f2ed7e602fd7de2a6",
+    "WaveStudio/src/wave_studio/data/examples/lens-biconvex.wave.json": "8255f915ececd22dc47f3ec269c2bce3a5397f3dbaf293f05ec699c3d0877c86",
+    "WaveStudio/src/wave_studio/data/examples/lens-meniscus.wave.json": "ec1b481c393d359c2d13a1acc9c49aee21ca649cef0a2aece101b196beb46601",
+    "WaveStudio/src/wave_studio/data/examples/lens-plano-concave.wave.json": "8b20def624010d3896154f1dd1191e6adb945b42cebbe928e4a86b6da85257b5",
+    "WaveStudio/src/wave_studio/data/examples/lens-plano-convex.wave.json": "88e87dcadaa6c8122d59cc7e868cf3f87b88e4d856eb4e2c7b4d9e47e8e3e87f",
+    "WaveStudio/src/wave_studio/data/examples/painted-aperture.wave.json": "49f8e24529270cbc31400a823c90f8a2f65bed70a83a3df0bcca885a592df6aa",
+    "WaveStudio/src/wave_studio/data/examples/pulse-gaussian.wave.json": "c7b8ceb95681435d307d66d96e76c90eaba4aa71e1067d11af5c5d40fb35a0ac",
+    "WaveStudio/src/wave_studio/data/examples/pulse-line.wave.json": "c7523986c1910b89d4271be80453de0b4715b4508502e23edd3f572877ce9738",
+    "WaveStudio/src/wave_studio/data/examples/pulse-point.wave.json": "3ff72730f1527e430c774fa474a7f9f2cb3a729cf67d743e7bc2794cab82e5e3",
+    "WaveStudio/src/wave_studio/data/examples/pulse-uniform.wave.json": "a90ba70517458fb001e8083a663b49c8d2babe9e57795de8b858c3d2c32e1f4f",
+    "WaveStudio/src/wave_studio/data/examples/refraction.wave.json": "279e08b01bdb6c5101f94a6c3f8266b7854197b0bab97497cecbca34b4431824",
+    "WaveStudio/src/wave_studio/data/examples/uniform-beam.wave.json": "bb472c586992a3318b68a3a28bf8252a3302f40ca70fc467eb00b87ebd7aefcc",
+    "WaveSimulator2D/wave_sim2d/__init__.py": "1e1cf7c05ae7abe55882d61baa1b4dee5244c6bd126ef6a05baacea68c3ca58e",
+    "WaveSimulator2D/wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "WaveSimulator2D/wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "WaveSimulator2D/wave_sim2d/geometry.py": "4e38e94a27e1c229d40ba6d9c3bd383c2f67931b88f6fd8ae893a698b3a8ec8e",
+    "WaveSimulator2D/wave_sim2d/lenses.py": "1d404bf92d33f84864712691e8d5d1e337a3065528b05f635b5d56de1debc025",
+    "WaveSimulator2D/wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "WaveSimulator2D/wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "WaveSimulator2D/wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360",
+    "WaveSimulator2D/wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "WaveSimulator2D/wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "WaveSimulator2D/wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc",
+    "WaveStudio/pyproject.toml": "5814f8fd06cc9c725c03a8aaa5cf53d0164e984c379adcec17e19be4fd3c14ea",
+    "WaveSimulator2D/pyproject.toml": "57a338d0d2a1f58a01f403c38ee638d5302c6e938a455e5ec535990a1b5e2a48"
+  },
+  "test_sha256": {
+    "WaveSimulator2D/tests/test_core.py": "23d4a11a4668673f2c085dba0c88df77be5745dabb95ad1776e6b1a03a19f7c2",
+    "WaveSimulator2D/tests/test_directional_pilot.py": "c514a47a21cc8fdb71465eb93cced0074d0b82b117d834b1bcc8b7456fa44133",
+    "WaveSimulator2D/tests/test_dispersion.py": "8e3733c514b8187856480a797f9a23213db1236943599f8f62a4bdb92e5f8e10",
+    "WaveSimulator2D/tests/test_grid_budget.py": "b6b62ef84418333af64fb8f951034717e40e3b35cbff273d4c5e4dc58981640c",
+    "WaveSimulator2D/tests/test_legacy_compatibility.py": "22b770bb9a8192ab292e93aeb0bb39a5ccaf419799cbf1598a76e335f41b2460",
+    "WaveSimulator2D/tests/test_lenses.py": "5bf2a35a5e88cfa6425ce94503247ee2449c0bc888f64b51d14438bc9942ae29",
+    "WaveSimulator2D/tests/test_masks.py": "98146c418bbcde87c049480954df6d012a1d194be6a8a11968899b236a0a09d8",
+    "WaveSimulator2D/tests/test_measurements.py": "07c745faf2872e9968cfc27072b770306d0c80af48c6b40c10c65c543a6ab00d",
+    "WaveSimulator2D/tests/test_raster_bounds.py": "3d92223eaccdbcb75506bd22df97947320f59a814f8f85579e3a1a50e665cd79",
+    "WaveSimulator2D/tests/test_sources.py": "8053a157fdcaefb41a9899ea737faa7d6ed6e1320812a52808ed40a16916081b",
+    "WaveSimulator2D/tests/test_validation_references.py": "dd34645942318266ce0c45c78b6eee7ad3d98b6cf5b4e6b9a8057c2faade565b",
+    "WaveSimulator2D/tests/test_volume_reference.py": "80b46795ae8181da765e1550b5e75c43bb12d201314951a07cfd3df6c4fa297b",
+    "WaveStudio/tests/test_acceptance_ledger.py": "7118cacac867ad0e723aeb2e56015c14c6ebf35a72ee25a92b4f1e0ec4afbecd",
+    "WaveStudio/tests/test_activity.py": "ff2add33a97e9c39ab6d3fb038d41f0e6f6f27778e743607a3348f5c22ca7742",
+    "WaveStudio/tests/test_color_schemes.py": "30df0e676601e3aab6f24dc14ef6cc008d142fa85a9964d765ef7334019680ab",
+    "WaveStudio/tests/test_display_regressions.py": "79aa857aba76fd6996e91eb7f8d64c0e20c8e07ad7e324046f9a483e1b009db7",
+    "WaveStudio/tests/test_editor_regressions.py": "875b9c4014d7869ffaa4ef9ccdaa987e575a849b40426bef7248e0491d88d145",
+    "WaveStudio/tests/test_format2.py": "22a77f7163a0a8776c410dd399a82a6f198ad7efbd7290f8cbc5d85dee6ab21f",
+    "WaveStudio/tests/test_integrated_examples.py": "c90e44d8a749ff373081e0971d739057a9e71f8c7bae1bb13be3f78fe9aba145",
+    "WaveStudio/tests/test_lens_tools.py": "1c9ed451e37a955c2b569b48061ec8b2825728a2734b4087caf3b50918a5bb7c",
+    "WaveStudio/tests/test_lifecycle.py": "8278eb4e806e618cffe282f2d00b94b62e9a61606aeb540f9a1096e6099b6a14",
+    "WaveStudio/tests/test_mask_tools.py": "40ff4123746c9d30cc554bf54a9552216f5d415566deaac63f4fe230092dd0bb",
+    "WaveStudio/tests/test_number_editors.py": "a82e7ed54b3f817c9a84df6ec550e7b25c2533360162a689f2beb798f03c5d05",
+    "WaveStudio/tests/test_persistence.py": "9e77b7ccd49517b70c0deed73cbce797afaaa2d28142cfd1d19cad155ab42e02",
+    "WaveStudio/tests/test_probe_display.py": "fbf07b5ab4458326a22097f6ca197037707a0520a1dd6cf8ae3fd1fe4d26dea1",
+    "WaveStudio/tests/test_quality_regressions.py": "008051c975632354279d295ec1bae5aeaf7e14e5a5f66ac7a3c4784c8dade27f",
+    "WaveStudio/tests/test_quality_resolution.py": "d1e6ea74c46bf14cfdee8c0fa5eb3defa6cd4cb78ac34ed561d98b9b95ae0752",
+    "WaveStudio/tests/test_rates.py": "9f306ae0fead5b072709d4453c431fde4e7f36210d9c3b10d59747265226dac6",
+    "WaveStudio/tests/test_resource_limits.py": "f99aeccd3682a176f3b4ef80b33de57efa44d123fff2b8f8ac12888e3592ee35",
+    "WaveStudio/tests/test_settings_dimensions.py": "b266aeb252748ab201e13e3eab5eb7effa2d6bb107e70e7897a38b8a222cc34d",
+    "WaveStudio/tests/test_source_adapter.py": "052dcccfca6975eb4ea67004092fed5e44afe5488d96c41622ff902dd6e8a987",
+    "WaveStudio/tests/test_source_tools.py": "7669246d699a24a3ebb643a65d25b5144cccbca93682b25c5bd14d18bbc0bdc0",
+    "WaveStudio/tests/test_v02_bandwidth.py": "d7a3c86489219c1f85431dc18fd77e777f1e6b16b71f701a80318f75c31777d3",
+    "WaveStudio/tests/test_view_controls.py": "596ad95f87932a58ee0a5caf17c960229ae3dc0e265dddda00b41265425bde4d",
+    "WaveStudio/tests/test_worker.py": "e4262e1d48d21527d57f4831a759fc0aa7789edbbc2e28a5e9948a8ba65eb842"
+  },
+  "acceptance_runner_sha256": {
+    "WaveStudio/scripts/check_balanced_resources.py": "5b45c12d7a56baffed51e201576002cfc64047fe070042616bf204433759501e",
+    "WaveStudio/scripts/check_mask_resources.py": "0856d56a1624fd504505fc30e6b9e3898d97c9d04bab707e4563fedf70f7c12f",
+    "WaveStudio/scripts/check_v02_acceptance.py": "45ccf577bd2a19de522ca10803ecd4fd41c5c5abfc24b2d1c498d1b40e60e57d",
+    "WaveStudio/scripts/run_v02_suite.py": "3c479ace284c8a9245f308694ccbd7728e13fcee2356ba35198095705b3b83b5",
+    "WaveStudio/validation/plans/BALANCED_MAC_PLAN.md": "6218c96c2b41283b9c53166ca6a9e70c6f31ca87e937e6ad1ab864744db5cbe1",
+    "WaveStudio/validation/plans/V02_ACCEPTANCE_V1.md": "6d3c91516154d6f0e9219cecefa1885f6c0e28fd403c89a1446258ea0b15c1b8",
+    "WaveStudio/validation/plans/v02-integrated-v1.json": "1adc0d3b7dedb96e4e91a195fcfd7b40350d3e54d5c6b686e56a8d97328c0013",
+    "WaveStudio/validation/plans/v02-mask-resource-v1.json": "7048cc28808d4480da9ad501200fc840637d88813a6baabfdf6d099bc2454704"
+  },
+  "classic_packaged_inputs_unchanged_from_git_base": {
+    "double-slit": true,
+    "refraction": true,
+    "biconvex-lens": true
+  },
+  "regressions": {
+    "tests": 330,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "functional_checks_passed": true,
+  "measured_resource_gates_passed": true,
+  "release_ready": false,
+  "independent_physics_rerun": false,
+  "provenance": "Final selected native-suite uses native-accepted local output; unchanged source hashes. Earlier diagnosis reports are retained separately and do not establish final acceptance. All copied artifacts preserve raw bytes. The coordinate stdout file is explicitly a transcription. Source snapshots and inherited bridges remain in their existing manifests.",
+  "artifacts": [
+    {
+      "path": "native-suite/source.log",
+      "original_path": "local-results/v02-06/native-accepted/source.log",
+      "sha256": "765ab5421e9fc72d2ff69f4a998e9ba5373ac2b7ec1afb3f0c363a0622a70045"
+    },
+    {
+      "path": "native-suite/mask.log",
+      "original_path": "local-results/v02-06/native-accepted/mask.log",
+      "sha256": "49ba8dac917c2164dc80cb63aec7a003dceb4bc4af0505ca7ebf993db8ef5684"
+    },
+    {
+      "path": "native-suite/resources.log",
+      "original_path": "local-results/v02-06/native-accepted/resources.log",
+      "sha256": "460f64ec6e1a991d941993933b934b95e6003e704c69ab3d6a7e82e89839b757"
+    },
+    {
+      "path": "native-suite/suite-results.json",
+      "original_path": "local-results/v02-06/native-accepted/suite-results.json",
+      "sha256": "b647eca185e799a4f56df2abd49f631e7b146d5303fbc5a0c97e2ef26d1a1e02"
+    },
+    {
+      "path": "native-suite/balanced.log",
+      "original_path": "local-results/v02-06/native-accepted/balanced.log",
+      "sha256": "c14326b33aa7d03ed33f71d0cbee9a521e4f0b137ca1b6c9a8f9b0bf84ccdae3"
+    },
+    {
+      "path": "native-suite/lens.log",
+      "original_path": "local-results/v02-06/native-accepted/lens.log",
+      "sha256": "e19ae3714642e98e97d730133486311a1edb6c624031afbd9e931ac9d24f49a7"
+    },
+    {
+      "path": "native-suite/integrated.log",
+      "original_path": "local-results/v02-06/native-accepted/integrated.log",
+      "sha256": "dbda406be73bde27d6b1a402dd0db06d16d1c301f98ed424dfef9db861f4f6af"
+    },
+    {
+      "path": "native-suite/balanced-native/resource-results.json",
+      "original_path": "local-results/v02-06/native-accepted/balanced-native/resource-results.json",
+      "sha256": "c14326b33aa7d03ed33f71d0cbee9a521e4f0b137ca1b6c9a8f9b0bf84ccdae3"
+    },
+    {
+      "path": "native-suite/balanced-native/balanced.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/balanced-native/balanced.wave.json",
+      "sha256": "63abe4abc42184593abb4bee3e4ed694b40ed9b340405641833693629402959a"
+    },
+    {
+      "path": "native-suite/lens-native/mps-biconcave.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-biconcave.csv",
+      "sha256": "e0921bcd1d763d384cd16b31fb841911bc4407dcd72d3bcb0133ad589d25b523"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-biconvex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-biconvex.wave.json",
+      "sha256": "5e3f57fb8802c8c1ec6031bfa1b3e1cd1f9552be4eef006be3fb818ca6994288"
+    },
+    {
+      "path": "native-suite/lens-native/mps-plano_concave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-plano_concave.wave.json",
+      "sha256": "f2c04ffe7e57b10d4dd7005ee16226146f9340472252a61edf17b3747307396e"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-biconcave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-biconcave.wave.json",
+      "sha256": "e6e179637fe1f92d2d913486bf66736204ea81edebbfe795d53371c929ffa1eb"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-plano_convex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-plano_convex.wave.json",
+      "sha256": "80bf3de6b996e5924c048075c781ffdc5d5d8e1213ba5f07370ea93613561ebd"
+    },
+    {
+      "path": "native-suite/lens-native/mps-plano_convex.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-plano_convex.csv",
+      "sha256": "7fae09a1801b77f673489b4dd269c290a5edc886070be8d5b5496353b791ee57"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-plano_concave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-plano_concave.wave.json",
+      "sha256": "d21213ae18789885207005fa6d574ac30ad033bce293dec6a86233d8ebbfd6ea"
+    },
+    {
+      "path": "native-suite/lens-native/mps-biconvex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-biconvex.wave.json",
+      "sha256": "e7a8a8a8b3c726229db1f998a62efa2b6b1d0cb2a7d71e52d2a8c8d8161f18b8"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-biconvex.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-biconvex.csv",
+      "sha256": "f50c8642c93aee2184c0f9cd7413486d4d6ad7bd06fb38d1e2336aba95da6a92"
+    },
+    {
+      "path": "native-suite/lens-native/mps-biconvex.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-biconvex.csv",
+      "sha256": "f85313ee0328d4c2c76f33143abc1b4ea9a9c40c91f8ca04919688116a974abe"
+    },
+    {
+      "path": "native-suite/lens-native/lens-workflow-results.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/lens-workflow-results.json",
+      "sha256": "f19db32bb025c4a26bcbef58df9d4f856d94aa6c8515be8fecf26f72582c2712"
+    },
+    {
+      "path": "native-suite/lens-native/mps-biconcave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-biconcave.wave.json",
+      "sha256": "0e94e9acfa65b611fb23a2d2a2bcab90aeeb9ceb8bbdb52562894ba71705693c"
+    },
+    {
+      "path": "native-suite/lens-native/mps-meniscus.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-meniscus.wave.json",
+      "sha256": "265b666a7b1170b8b7b3f09146def9248c0c662b970973a0dc64724d7399e315"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-plano_concave.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-plano_concave.csv",
+      "sha256": "166adf5dd2d91185a19f640fe0ff4e059cd09d554211f59018684c27d644d310"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-meniscus.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-meniscus.wave.json",
+      "sha256": "a0a654d7fd82e366cd385f2580fa82f9da47d1ae2f0802b95e363ae979fd40fd"
+    },
+    {
+      "path": "native-suite/lens-native/mps-plano_concave.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-plano_concave.csv",
+      "sha256": "547b1b73a257e62ed8495ebce11a74720131a0c7c66e0ca6dd35b6445ee23d7c"
+    },
+    {
+      "path": "native-suite/lens-native/mps-meniscus.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-meniscus.csv",
+      "sha256": "a327748c625d266dc70e22d357e005225cbdce14b6b2b5029d47974d874d2af3"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-meniscus.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-meniscus.csv",
+      "sha256": "57b4f6da7c9cc456dad0fe0661e703212fb5bfbdfeb127ae34d597f288eec76d"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-biconcave.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-biconcave.csv",
+      "sha256": "bc35ccf6c1c7936a19341bb9736f76cdaf09158d5dad1ec73496850c2af43450"
+    },
+    {
+      "path": "native-suite/lens-native/mps-plano_convex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/mps-plano_convex.wave.json",
+      "sha256": "d2f2d65c5316b5ca7414fd6248bd5279624294449891b5d94899f1e99f48c772"
+    },
+    {
+      "path": "native-suite/lens-native/cpu-plano_convex.csv",
+      "original_path": "local-results/v02-06/native-accepted/lens-native/cpu-plano_convex.csv",
+      "sha256": "e11ec46d725a5281eb3c7181a87ee36581e47cdae8d9f933ca44b304a84bff54"
+    },
+    {
+      "path": "native-suite/source-native/cpu-line-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-line-pulse.wave.json",
+      "sha256": "8bf31a2daee12db5bdaca305ca2e8e2aa9d87809658511ca5d3585d61ecb4a03"
+    },
+    {
+      "path": "native-suite/source-native/mps-uniform-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-uniform-continuous.wave.json",
+      "sha256": "d9813b09e9fe912bb57b31b2df8fb034e0b3054e873ca4ca3645a5bad37d0a79"
+    },
+    {
+      "path": "native-suite/source-native/mps-gaussian-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-gaussian-continuous.wave.json",
+      "sha256": "762524928c7a70fa9daa4aeead4b184ad12b3da834fd787f1a363554a000f349"
+    },
+    {
+      "path": "native-suite/source-native/cpu-line-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-line-continuous.csv",
+      "sha256": "cbd6c613b0b31f2dff705429815f7703a138d79365ffa06d4fcc804649ab3f44"
+    },
+    {
+      "path": "native-suite/source-native/mps-point-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-point-continuous.wave.json",
+      "sha256": "10d07f833943ccae1631e6ed2fa37170f82d1a638af050c83f78d8ac598b2843"
+    },
+    {
+      "path": "native-suite/source-native/mps-gaussian-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-gaussian-pulse.wave.json",
+      "sha256": "22ede55535f5d8b38403be5b15279b5da36da08724eb588262126dad0fb8ff96"
+    },
+    {
+      "path": "native-suite/source-native/mps-line-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-line-continuous.wave.json",
+      "sha256": "d8ac899c54828ff678ac975dc98807903f7af07f4322df6f1f925e0f6bfdf2ea"
+    },
+    {
+      "path": "native-suite/source-native/cpu-line-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-line-pulse.csv",
+      "sha256": "cd534ec329ae4a131de845bf4da332fa0344c8320236e2990a8c5b28ce2fca1d"
+    },
+    {
+      "path": "native-suite/source-native/cpu-gaussian-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-gaussian-continuous.wave.json",
+      "sha256": "9518c55e5758b0af387eda895d0689e2210db9c8b61c6a9fdcc6d370fbc67421"
+    },
+    {
+      "path": "native-suite/source-native/cpu-gaussian-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-gaussian-pulse.wave.json",
+      "sha256": "3be9c15f7eefdef5a43d7b0c43d85013be06b880f6bef0ffdf7b9d0429290289"
+    },
+    {
+      "path": "native-suite/source-native/mps-point-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-point-pulse.csv",
+      "sha256": "0e3808e62da294962177682bf81b53d91d4c279d2a41b2e0dfed90c7d8a813f7"
+    },
+    {
+      "path": "native-suite/source-native/mps-gaussian-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-gaussian-pulse.csv",
+      "sha256": "a9f114ab9bb452e3c13b8a921aaba2746daf3b4f961a7d7c2775865744a542cb"
+    },
+    {
+      "path": "native-suite/source-native/cpu-point-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-point-continuous.csv",
+      "sha256": "91589e21e2a79db1eca00d84431e915bd3a8d3f404a7c3c0bb83ed16e2624b84"
+    },
+    {
+      "path": "native-suite/source-native/mps-uniform-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-uniform-continuous.csv",
+      "sha256": "c1fb30bb4c06f1b5ed28280bfad8d042d94ed973109b408c2ce3c76bb276e557"
+    },
+    {
+      "path": "native-suite/source-native/cpu-gaussian-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-gaussian-pulse.csv",
+      "sha256": "40667a61f7e7816ce5fca830de04e2c09424f9bd3569724d596e6546c643d205"
+    },
+    {
+      "path": "native-suite/source-native/mps-line-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-line-continuous.csv",
+      "sha256": "845f1982b39127a35d255ed8f61a869172e2f33211918c35fffde6c966ca09b9"
+    },
+    {
+      "path": "native-suite/source-native/cpu-point-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-point-pulse.wave.json",
+      "sha256": "d4428788fe4100b623723cc62e3e048c73e7234f96ffb5e74c66b342eb1e5c5e"
+    },
+    {
+      "path": "native-suite/source-native/mps-line-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-line-pulse.csv",
+      "sha256": "49024f55ea89a033173b1fb8d396640e022bfa48ba02f5219c6ffb390bd02d66"
+    },
+    {
+      "path": "native-suite/source-native/cpu-point-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-point-continuous.wave.json",
+      "sha256": "06d1c4c4f40c8a4ebf0cf706fcc170cc01d3e5bd5419366de6a8dab021f66dd2"
+    },
+    {
+      "path": "native-suite/source-native/mps-uniform-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-uniform-pulse.csv",
+      "sha256": "7d18f98db3c07751b4224ed6e0b696c6de95a85aecb6d038000163fe441c9eb8"
+    },
+    {
+      "path": "native-suite/source-native/mps-point-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-point-continuous.csv",
+      "sha256": "e1127700023210590773807e59a9d8bda3b192a02dd36bde61cbf3ef145b05bd"
+    },
+    {
+      "path": "native-suite/source-native/cpu-line-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-line-continuous.wave.json",
+      "sha256": "4d969df1ca9ec5aaffc640f79f75afcbb7b926502f2160513904829924f90ee7"
+    },
+    {
+      "path": "native-suite/source-native/cpu-uniform-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-uniform-pulse.csv",
+      "sha256": "cb94446b219ada7bf67b187711b49a80a31cb2fcc48b0bf7463eaf3de68c0ac9"
+    },
+    {
+      "path": "native-suite/source-native/cpu-gaussian-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-gaussian-continuous.csv",
+      "sha256": "d755d11ba782f822d87ef85b1871f5882e601575d8a52cb67858f060d1ca6e40"
+    },
+    {
+      "path": "native-suite/source-native/mps-uniform-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-uniform-pulse.wave.json",
+      "sha256": "d40e4dbfad5dd18ef9cfc498a23b494f68d1a1ea1bc176d725562a1a837379d1"
+    },
+    {
+      "path": "native-suite/source-native/mps-gaussian-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-gaussian-continuous.csv",
+      "sha256": "dd12adbbadf1a5925319937ff27d451e2a95614b0daed5dfab84f7a2e69d980f"
+    },
+    {
+      "path": "native-suite/source-native/cpu-point-pulse.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-point-pulse.csv",
+      "sha256": "f2f9a4c301495cf1cdcc4e42599a2384b531b95508191e8ca75deaca7a377ced"
+    },
+    {
+      "path": "native-suite/source-native/mps-point-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-point-pulse.wave.json",
+      "sha256": "5bd9417752400e4164af12bac0795e1bc38ab2ed84b6c205d527d20ee17bef48"
+    },
+    {
+      "path": "native-suite/source-native/cpu-uniform-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-uniform-pulse.wave.json",
+      "sha256": "2b117a8f0e614ae4c39800a768e028a14e1f300f9bf845331b4526ba8f53a79b"
+    },
+    {
+      "path": "native-suite/source-native/mps-line-pulse.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/mps-line-pulse.wave.json",
+      "sha256": "7d8b19dcd92374e3aed932361bdd839db36ae4c9ce0906f76579b36743511769"
+    },
+    {
+      "path": "native-suite/source-native/cpu-uniform-continuous.csv",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-uniform-continuous.csv",
+      "sha256": "a5601a291556f8c4974c98dbdb558dd76f60a0c5b5dcb2f9cbf3233fbc874bcf"
+    },
+    {
+      "path": "native-suite/source-native/source-workflow-results.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/source-workflow-results.json",
+      "sha256": "7f17b4302c173a702301db61a789690f8ff9f4406a7908b9e175cc9d6672cb92"
+    },
+    {
+      "path": "native-suite/source-native/cpu-uniform-continuous.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/source-native/cpu-uniform-continuous.wave.json",
+      "sha256": "f3256bd2f63b35c087eb9ace1a434522b6ad17711f8e8efca12e0197e648ecdd"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-line.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-line.wave.json",
+      "sha256": "a8bf08c577f0b3098a244d29d4877801c6a1a2f350d4c4d74c8873d6eed46679"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-gaussian-beam.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-gaussian-beam.wave.json",
+      "sha256": "54060609849e7280134ab0dc8f0214ef688ab3ee4828b54e792e3be132ccb578"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-painted-aperture.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-painted-aperture.csv",
+      "sha256": "1a3aa258023fe2a69dfdc5eef2e137a9bde64fd87764d8e64cbc3caddd911aae"
+    },
+    {
+      "path": "native-suite/integrated-native/integrated-workflow-results.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/integrated-workflow-results.json",
+      "sha256": "32cea9624941067b25ec0336f1dbfb0b74efd3bc91e219943095f24ae720490f"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-biconvex.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-biconvex.csv",
+      "sha256": "a6c583e3d9853703409d08bf316609f24fca871e8f69cf2452276d4608f49dcb"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-plano-convex.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-plano-convex.csv",
+      "sha256": "a525f08b2ccea64143e60d2e7e3e33bc488fb800cce65a0945244b994582e9d5"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-gaussian-beam.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-gaussian-beam.wave.json",
+      "sha256": "d6ca41157b4f226b7623a72fe5bbb07c78d8853e37511f3031c67897941d9bd9"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-biconvex.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-biconvex.csv",
+      "sha256": "f020f24c8f18c62fc723a2c74380467100834077acdb41f0d4f296d5b23d08bf"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-point.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-point.csv",
+      "sha256": "956bc7c0b62c904015d7f867f1133f69111cb3116734ebb76f22ee238c6276fe"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-point.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-point.wave.json",
+      "sha256": "779324fa45948462ea4888e73b8b4ba1915353146f1086810cc184aa50a04e11"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-line.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-line.csv",
+      "sha256": "f3d78fd6feb2e930025420b1c80b9a99aa308bc836b7368ea17b481c1bd426d8"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-gaussian-beam.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-gaussian-beam.csv",
+      "sha256": "cde261c6adee94b2244b233b66356dfbec3fb2ae57ca248902160d6cee2c5cb0"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-gaussian.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-gaussian.csv",
+      "sha256": "22c2edd436924d50763a4f72305c2b258525903b4de7b98aa2e06fc1066728a2"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-gaussian-beam.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-gaussian-beam.csv",
+      "sha256": "7513e05cfe5e9fd336850754e9ec25716c7dac8ea26649ce36b41ca87578d716"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-uniform-beam.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-uniform-beam.wave.json",
+      "sha256": "98df09fa97375d9445b60779600a31405c15cac98213138951741c1d97e30df0"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-plano-convex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-plano-convex.wave.json",
+      "sha256": "339552dc20fb9ba498eff0fba473c5cb83aafa8052dad012aa95e8b072fd4420"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-plano-concave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-plano-concave.wave.json",
+      "sha256": "881836d242d665659f9f3d0c91b8db573a8bd525169961e423f6a8dba711adb4"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-line.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-line.csv",
+      "sha256": "71da022acaa3d28b7241c931b3dad2f99ae8938c01b82cba3a991c8605c51c94"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-plano-concave.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-plano-concave.csv",
+      "sha256": "1b343ad513a8b72bde7f68cfc17deaaf2c283fe364c64bd64a4dee26663d8f58"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-gaussian.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-gaussian.csv",
+      "sha256": "063a7944109c1127962325dd46852a321f8080aa11a8c6514ec2a19edc89782a"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-uniform-beam.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-uniform-beam.csv",
+      "sha256": "f2f0facc487da785d5a0d7e62259b0da9d189c2d3586a750ab3275cf25b54404"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-plano-concave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-plano-concave.wave.json",
+      "sha256": "446a1b9c648bc92d4437dfb396a47890a5251732c3d3066aad4c44bdc6e1beff"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-meniscus.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-meniscus.csv",
+      "sha256": "ac6915ff8fa134319d40cae8fd0893aa60e4fc5f7032df5faccd95dfd60f9c9b"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-meniscus.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-meniscus.csv",
+      "sha256": "9cc06fc61e4ac2bd14ed76f79d3b4642261dbb7cd97831817e81e5743c95f6f6"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-meniscus.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-meniscus.wave.json",
+      "sha256": "3f4f4e4ccd23c9f85289bbcfc3b9c8bb8f81b03f6ecfb0ac9b6745e1de3cfd81"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-meniscus.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-meniscus.wave.json",
+      "sha256": "5fabdf4726a81245e70e61974532f37ec0b14093f0059980cb964c9b4a120eed"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-painted-aperture.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-painted-aperture.wave.json",
+      "sha256": "f9aea1774026389e994ea7eae4342f82de95cd34b25093b11c722fb805b49641"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-uniform.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-uniform.wave.json",
+      "sha256": "19ed779ba6be8eb5fe92a3fda372868472c1e22424ff2ea7c86aa5c100ee6d94"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-plano-convex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-plano-convex.wave.json",
+      "sha256": "ac1607a662929717bf1129637ab0d612bdbae82019c47a86c5aac6873cc38e34"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-biconcave.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-biconcave.csv",
+      "sha256": "71901347b4d4296d0d5bc161706f644df2d2459f1662a2d0e5ae9dbc8a89bb56"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-painted-aperture.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-painted-aperture.csv",
+      "sha256": "80c493c7cf78c9ea18d7c75e117c4fb9ae9ea45386bab8449904479b28aab18b"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-uniform.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-uniform.csv",
+      "sha256": "2f28e66be4e0c01a38382f215239dd5223adef640d6b430349162f9e7f2078d0"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-biconcave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-biconcave.wave.json",
+      "sha256": "ebc947bf66bfefdbf53501d9a84401f629904f441a4d24ef70ecb93590d119b0"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-point.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-point.csv",
+      "sha256": "4958919dbfe89588700de42bd1a369e3103b83c8bf8a78b5d4401954c26c6e31"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-biconvex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-biconvex.wave.json",
+      "sha256": "4dc901505eb848e509449d50ce5cbab62c33e80ed381b58642b91dbe7f0f50c2"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-line.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-line.wave.json",
+      "sha256": "9431067660d31b97c9b6b4076f762096513ed13db60715e0e1107ccb31411aca"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-biconcave.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-biconcave.wave.json",
+      "sha256": "124d6aee566ab3831af8767b060bc7cbd4867e8c82d754ca248f79675a5bcba2"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-uniform.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-uniform.csv",
+      "sha256": "cef771204d823a3e02267de0a8a372a7a9ba21bc94d6d63f312721ffecdb1b62"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-lens-plano-concave.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-lens-plano-concave.csv",
+      "sha256": "91534fae691db83124c34129148a4a6adf87d7017041e87c00773e243c26dc3f"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-gaussian.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-gaussian.wave.json",
+      "sha256": "150ca9102f00cd2d2e442918760aa07c0813f68f2ab666b534a0ff48cadf9a6b"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-biconvex.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-biconvex.wave.json",
+      "sha256": "3f457bcad8826ff3f6bb7b5b54766f2e8f576182a1fd61108c0dc86acc3c2f9b"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-uniform-beam.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-uniform-beam.csv",
+      "sha256": "ca3992dcd17b3c473d06e4357ea6b49b6d0bcdf7206641d5951e449791cdc2e7"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-uniform.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-uniform.wave.json",
+      "sha256": "c5f412e9f61dd00c4780b610a056db9bb27049c1706bcc1b1b1300c4477f3445"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-painted-aperture.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-painted-aperture.wave.json",
+      "sha256": "372ca26457270bb951892c38bb02345a0e53bf4d17352a6cbc33fa50cfeb277e"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-plano-convex.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-plano-convex.csv",
+      "sha256": "91a83bad9cfe2a9b3b03c890f0c9d3ab465ba10f4c3b14ea181e8516ff11d256"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-point.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-point.wave.json",
+      "sha256": "f84df87cc49c009adf9f676e3b2b391d8e1489431479345bc0cfc92ef3a0b985"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-lens-biconcave.csv",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-lens-biconcave.csv",
+      "sha256": "564b27bafd0cca5ba45d90241bbb11092c0ca769deee9d284cc4bf1285597227"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-gaussian.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-gaussian.wave.json",
+      "sha256": "6f2a4004acde61ff1381a21736762b4cf69834e4a8e46a7f1e121fe4d1a2f1cd"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-uniform-beam.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-uniform-beam.wave.json",
+      "sha256": "ecd6da6eab721c3e75827e4b769b06c83d969c2c225aabc36edddc260f609432"
+    },
+    {
+      "path": "native-suite/mask-native/painted.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/mask-native/painted.wave.json",
+      "sha256": "a13471229c817d1e0f9e3a74b5f7383bdae5ee14c24e5b154a5d6601d4256ad6"
+    },
+    {
+      "path": "native-suite/mask-native/mask-workflow-results.json",
+      "original_path": "local-results/v02-06/native-accepted/mask-native/mask-workflow-results.json",
+      "sha256": "49ba8dac917c2164dc80cb63aec7a003dceb4bc4af0505ca7ebf993db8ef5684"
+    },
+    {
+      "path": "native-suite/mask-native/imported.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/mask-native/imported.wave.json",
+      "sha256": "53aa561ad9ed7a2d8a5dfd9fdd1181ebad8ff892f8eba5bab712431e858151be"
+    },
+    {
+      "path": "native-suite/resources-native/integrated-resource-results.json",
+      "original_path": "local-results/v02-06/native-accepted/resources-native/integrated-resource-results.json",
+      "sha256": "17119b2c382e28c50463ea43450c6923bdc986300aab987c65d633e2217e0d57"
+    },
+    {
+      "path": "native-suite/resources-native/max-import.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/resources-native/max-import.wave.json",
+      "sha256": "e2e74cda3b68358a575cbf0ec30bfaeacf213b163b361b24e87c079f6b4badb6"
+    },
+    {
+      "path": "native-suite/resources-native/recovery/15969/recovery.wave.json",
+      "original_path": "local-results/v02-06/native-accepted/resources-native/recovery/15969/recovery.wave.json",
+      "sha256": "2d9c8a047aa758a453a135483645c1c086db0a3576cc797cc0d3355fef52514e"
+    },
+    {
+      "path": "native-suite/integrated-native/painted-aperture-editor.png",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/painted-aperture-editor.png",
+      "sha256": "d1baaaa78a8bc7bf69cca32f669636e76d5fcb9bdb0b703b280bf486e6f2386b"
+    },
+    {
+      "path": "native-suite/integrated-native/pulse-gaussian-editor.png",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/pulse-gaussian-editor.png",
+      "sha256": "e579eb7bec84014ea2cf33bc8a3058803d43cc850d17829a0ff35d0b22ab2079"
+    },
+    {
+      "path": "native-suite/integrated-native/lens-biconcave-editor.png",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/lens-biconcave-editor.png",
+      "sha256": "38a78baa062fedfcfa068c75217d02f840716134680d214b17b06fa28d93ef24"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-painted-aperture.png",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-painted-aperture.png",
+      "sha256": "951bbca9a465f8cd586c01a09366e704b759fd126afeee1923c886d94c40a3ab"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-painted-aperture.png",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-painted-aperture.png",
+      "sha256": "79589bb6999e2fe164124d0248f5c82bbefd8707a9811072c5fcda9e8048f59c"
+    },
+    {
+      "path": "native-suite/integrated-native/cpu-pulse-gaussian.png",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/cpu-pulse-gaussian.png",
+      "sha256": "6adad1ab3fe02d2cff80b6fb4d17c6ca0b1c2601fe6a8b40edc986bb1a555977"
+    },
+    {
+      "path": "native-suite/integrated-native/mps-pulse-gaussian.png",
+      "original_path": "local-results/v02-06/native-accepted/integrated-native/mps-pulse-gaussian.png",
+      "sha256": "a4e6ce00be557fc78f8786c536986fb4bfbb58ef9bffa2b29bf6d3315e55fdb7"
+    },
+    {
+      "path": "native-suite/balanced-native/balanced-two-views.png",
+      "original_path": "local-results/v02-06/native-accepted/balanced-native/balanced-two-views.png",
+      "sha256": "3225d55d0286b18c5a7d5096737a0042d6dcddb32567840f7a3a77cc16672751"
+    },
+    {
+      "path": "pytest.xml",
+      "original_path": "local-results/v02-06/pytest.xml",
+      "sha256": "356d7f214d72ba99aecf53b0897af7176f409eccad08266912f59695d1d0f104"
+    },
+    {
+      "path": "decoder-results.json",
+      "original_path": "local-results/v02-06/decoder/mask-resource-results.json",
+      "sha256": "8bc42320fb0aba2187426f5695367c8946e46a02de21f6a527f83a2d66321a40"
+    },
+    {
+      "path": "existing-workflow-results.json",
+      "original_path": "local-results/v02-06/existing-workflow/workflow-results.json",
+      "sha256": "9a79a37abf73cb110a26072e1f2447811b6247627fb48c035e7d90ba1496b4fc"
+    },
+    {
+      "path": "acceptance.json",
+      "original_path": "local-results/v02-06/acceptance.json",
+      "sha256": "e5c366c2c7145b744cc0ff4f8e5e036c8c237b0543f54551272ba04c389477fa"
+    },
+    {
+      "path": "diagnostics/initial-resource-results.json",
+      "original_path": "local-results/v02-06/resources-initial/integrated-resource-results.json",
+      "sha256": "b093e385094b0a7ddd4e7a6ea418fdce9c37fa75335afd725474a18c6fa8f8e0"
+    },
+    {
+      "path": "diagnostics/initial-suite-results.json",
+      "original_path": "local-results/v02-06/native-suite/suite-results.json",
+      "sha256": "d619e4b91c397628a8361d001d8b1aa730157e17f48e932f82137ab1f4743bf9"
+    },
+    {
+      "path": "diagnostics/initial-integrated-failure.json",
+      "original_path": "local-results/v02-06/native-suite/integrated-native/integrated-workflow-results.json",
+      "sha256": "f9af936cc631e9a962dd9045e95d7733f9f316d19b45de1482ceb1ed7fb50397"
+    },
+    {
+      "path": "diagnostics/layout-wait-failure.json",
+      "original_path": "local-results/v02-06/integrated-debug/integrated-native/integrated-workflow-results.json",
+      "sha256": "908d4fab750b001befd2740cf9f1bdc4884e7ffe328e7cf2c865b93220d899da"
+    },
+    {
+      "path": "diagnostics/cursor-reset-failure.json",
+      "original_path": "local-results/v02-06/native-final/integrated-native/integrated-workflow-results.json",
+      "sha256": "e1b98677a126f260de1e392454a2bea22f162c4b0355b5ee907cd02cb1abf2a6"
+    },
+    {
+      "path": "diagnostics/coordinate-instrumented-failure.json",
+      "original_path": "local-results/v02-06/coordinate-debug/integrated-workflow-results.json",
+      "sha256": "e1b98677a126f260de1e392454a2bea22f162c4b0355b5ee907cd02cb1abf2a6"
+    },
+    {
+      "path": "diagnostics/coordinate-stdout-transcript.txt",
+      "sha256": "5ca30d95b46a949d80419943b17897f0ab6a91b7160cc472a5fc9e293e65e77f",
+      "scope": "Temporary instrumented diagnostic; stdout transcription is explicitly labeled."
+    },
+    {
+      "path": "diagnostics/coordinate-runner.py.txt",
+      "sha256": "312e8ce1b646ce92e4059adebffc7ef20a380272991ec22c701e5610e36aa7fe",
+      "scope": "Temporary instrumented diagnostic; stdout transcription is explicitly labeled."
+    }
+  ],
+  "commands": [
+    ".venv/bin/python scripts/run_v02_suite.py --output-dir local-results/v02-06/native-accepted",
+    "QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=$PWD/local-results/v02-06/mpl-cache .venv/bin/python -m pytest tests ../WaveSimulator2D/tests -q --junitxml=local-results/v02-06/pytest.xml",
+    ".venv/bin/python scripts/check_mask_resources.py --output-dir local-results/v02-06/decoder",
+    "QT_QPA_PLATFORM=offscreen .venv/bin/python -m wave_studio --check-workflow local-results/v02-06/existing-workflow",
+    ".venv/bin/python scripts/check_v02_acceptance.py --suite-dir local-results/v02-06/native-accepted --junit local-results/v02-06/pytest.xml --decoder local-results/v02-06/decoder/mask-resource-results.json --output local-results/v02-06/acceptance.json"
+  ],
+  "acceptance_exit_code": 1,
+  "open_gates": [
+    "A02-02 coarse continuous beam fields",
+    "A02-04 lens fields/grid/dt/domain/window",
+    "A02-06 human/AX and context-dependent historical resource findings",
+    "A02-07 actual wheel/bundle and clean-machine offline acceptance"
+  ]
+}

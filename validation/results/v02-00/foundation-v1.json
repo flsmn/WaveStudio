@@ -1,0 +1,239 @@
+{
+  "policy": {
+    "id": "V02-00-resource-v1",
+    "decoded_axis": 4096,
+    "canonical_axis": 2048,
+    "aggregate_pixels": 16000000,
+    "history_bytes": 67108864,
+    "project_bytes": 33554432,
+    "working_bytes": 134217728,
+    "standalone_peak_rss_bytes": 402653184,
+    "spectral_tail_fraction": 0.001,
+    "minimum_cycles": 2.0,
+    "upper_bandwidth_offsets": 4.0,
+    "scope": "Standalone allocations and analytic-spectrum quadrature on M1/8 GiB. Native decoder, combined solver/UI memory, responsiveness and CPU/MPS acceptance remain A02-06. The 384 MiB RSS gate includes interpreter/numpy but excludes Qt/torch."
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.12",
+  "numpy": "2.3.4",
+  "physical_memory_bytes": 8589934592,
+  "source_sha256": {
+    "scripts/check_v02_foundation.py": "479363a16e6ac395f0b5c0333397d0d040016085c6af8a781eff6c23645d5041",
+    "validation/plans/v02-resource-v1.json": "3126e7209ab7f43eaf8d01a1b681be13b41adfee5d97ba340e06881bf6bed629"
+  },
+  "bandwidth": [
+    {
+      "cycles": 2.0,
+      "phase": 0.0,
+      "tail_fraction": 4.801815481521756e-06,
+      "parseval_relative_error": 8.881784197001252e-16,
+      "passed": true
+    },
+    {
+      "cycles": 2.0,
+      "phase": 0.7853981633974483,
+      "tail_fraction": 7.099344434487772e-06,
+      "parseval_relative_error": 3.65152352799214e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.0,
+      "phase": 1.5707963267948966,
+      "tail_fraction": 9.396873387453793e-06,
+      "parseval_relative_error": 7.288614156664153e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.0,
+      "phase": 2.356194490192345,
+      "tail_fraction": 7.099344434487775e-06,
+      "parseval_relative_error": 3.65374397404139e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.25,
+      "phase": 0.0,
+      "tail_fraction": 7.0479425087164945e-06,
+      "parseval_relative_error": 3.6193270602780103e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.25,
+      "phase": 0.7853981633974483,
+      "tail_fraction": 7.3260560839144204e-06,
+      "parseval_relative_error": 3.639311074721263e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.25,
+      "phase": 1.5707963267948966,
+      "tail_fraction": 7.047942508716497e-06,
+      "parseval_relative_error": 3.6193270602780103e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.25,
+      "phase": 2.356194490192345,
+      "tail_fraction": 6.7693253648616144e-06,
+      "parseval_relative_error": 3.601563491884008e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.5,
+      "phase": 0.0,
+      "tail_fraction": 5.322881300921833e-06,
+      "parseval_relative_error": 1.7763568394002505e-15,
+      "passed": true
+    },
+    {
+      "cycles": 2.5,
+      "phase": 0.7853981633974483,
+      "tail_fraction": 7.006365051659699e-06,
+      "parseval_relative_error": 3.587130592563881e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.5,
+      "phase": 1.5707963267948966,
+      "tail_fraction": 8.68984880239757e-06,
+      "parseval_relative_error": 7.159828285807635e-13,
+      "passed": true
+    },
+    {
+      "cycles": 2.5,
+      "phase": 2.356194490192345,
+      "tail_fraction": 7.006365051659704e-06,
+      "parseval_relative_error": 3.587130592563881e-13,
+      "passed": true
+    },
+    {
+      "cycles": 3.0,
+      "phase": 0.0,
+      "tail_fraction": 5.686579926252405e-06,
+      "parseval_relative_error": 2.220446049250313e-15,
+      "passed": true
+    },
+    {
+      "cycles": 3.0,
+      "phase": 0.7853981633974483,
+      "tail_fraction": 6.959019950725929e-06,
+      "parseval_relative_error": 3.526068326209497e-13,
+      "passed": true
+    },
+    {
+      "cycles": 3.0,
+      "phase": 1.5707963267948966,
+      "tail_fraction": 8.231459975199456e-06,
+      "parseval_relative_error": 7.033262861000367e-13,
+      "passed": true
+    },
+    {
+      "cycles": 3.0,
+      "phase": 2.356194490192345,
+      "tail_fraction": 6.959019950725931e-06,
+      "parseval_relative_error": 3.526068326209497e-13,
+      "passed": true
+    },
+    {
+      "cycles": 4.0,
+      "phase": 0.0,
+      "tail_fraction": 6.137458490447053e-06,
+      "parseval_relative_error": 3.6637359812630166e-15,
+      "passed": true
+    },
+    {
+      "cycles": 4.0,
+      "phase": 0.7853981633974483,
+      "tail_fraction": 6.9182887782806e-06,
+      "parseval_relative_error": 3.418376692820857e-13,
+      "passed": true
+    },
+    {
+      "cycles": 4.0,
+      "phase": 1.5707963267948966,
+      "tail_fraction": 7.699119066114153e-06,
+      "parseval_relative_error": 6.793454687681333e-13,
+      "passed": true
+    },
+    {
+      "cycles": 4.0,
+      "phase": 2.356194490192345,
+      "tail_fraction": 6.9182887782806034e-06,
+      "parseval_relative_error": 3.418376692820857e-13,
+      "passed": true
+    },
+    {
+      "cycles": 8.0,
+      "phase": 0.0,
+      "tail_fraction": 6.699416729592825e-06,
+      "parseval_relative_error": 1.2989609388114332e-14,
+      "passed": true
+    },
+    {
+      "cycles": 8.0,
+      "phase": 0.7853981633974483,
+      "tail_fraction": 6.893130409832994e-06,
+      "parseval_relative_error": 3.056443986793056e-13,
+      "passed": true
+    },
+    {
+      "cycles": 8.0,
+      "phase": 1.5707963267948966,
+      "tail_fraction": 7.0868440900731634e-06,
+      "parseval_relative_error": 5.980771433655718e-13,
+      "passed": true
+    },
+    {
+      "cycles": 8.0,
+      "phase": 2.356194490192345,
+      "tail_fraction": 6.893130409832994e-06,
+      "parseval_relative_error": 3.0586644328423063e-13,
+      "passed": true
+    },
+    {
+      "cycles": 16.0,
+      "phase": 0.0,
+      "tail_fraction": 6.8537925380198944e-06,
+      "parseval_relative_error": 3.674838211509268e-14,
+      "passed": true
+    },
+    {
+      "cycles": 16.0,
+      "phase": 0.7853981633974483,
+      "tail_fraction": 6.8911278272348604e-06,
+      "parseval_relative_error": 2.610134330893743e-13,
+      "passed": true
+    },
+    {
+      "cycles": 16.0,
+      "phase": 1.5707963267948966,
+      "tail_fraction": 6.928463116449828e-06,
+      "parseval_relative_error": 4.850564394587309e-13,
+      "passed": true
+    },
+    {
+      "cycles": 16.0,
+      "phase": 2.356194490192345,
+      "tail_fraction": 6.891127827234862e-06,
+      "parseval_relative_error": 2.610134330893743e-13,
+      "passed": true
+    }
+  ],
+  "allocations": {
+    "decoded_rgba_bytes": 67108864,
+    "grey_bytes": 16777216,
+    "input_file_bytes": 16777216,
+    "canonical_bytes": 16000000,
+    "packed_bytes": 2000000,
+    "compressed_bytes": 2000621,
+    "base64_bytes": 2667496,
+    "history_bytes": 67108864,
+    "envelope_bytes": 33554432,
+    "working_bytes": 111525717,
+    "peak_rss_bytes": 293470208,
+    "elapsed_seconds": 0.19309766596416011,
+    "passed": true
+  },
+  "passed": true
+}

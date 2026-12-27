@@ -6,7 +6,7 @@ app_version = tomllib.loads((root/'pyproject.toml').read_text())['project']['ver
 analysis = Analysis(
     [str(root/'scripts'/'run_app.py')],
     pathex=[str(root/'build'/'wheel-runtime')],
-    binaries=[], datas=[(str(p),'wave_studio/data/examples') for p in (root/'build'/'wheel-runtime'/'wave_studio'/'data'/'examples').glob('*.json')], hiddenimports=[],
+    binaries=[], datas=[(str(p),'wave_studio/data/examples') for p in (root/'build'/'wheel-runtime'/'wave_studio'/'data'/'examples').glob('*.json')] + [(str(root/'build'/'wheel-runtime'/'wave_studio'/'build-identity.json'),'wave_studio')], hiddenimports=[],
     hookspath=[], hooksconfig={}, runtime_hooks=[],
     excludes=['torchvision','torchaudio','matplotlib','scipy','cv2','IPython','tkinter','PySide6.QtWebEngineCore','PySide6.QtWebEngineWidgets','PySide6.QtQml','PySide6.QtQuick'],
     noarchive=False,

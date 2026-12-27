@@ -1,0 +1,149 @@
+PASS cpu-painted-aperture
+PASS cpu-uniform-beam
+PASS cpu-gaussian-beam
+PASS cpu-lens-biconvex
+PASS cpu-lens-plano-convex
+PASS cpu-lens-biconcave
+PASS cpu-lens-plano-concave
+PASS cpu-lens-meniscus
+PASS cpu-pulse-point
+PASS cpu-pulse-line
+PASS cpu-pulse-uniform
+PASS cpu-pulse-gaussian
+PASS mps-painted-aperture
+PASS mps-uniform-beam
+PASS mps-gaussian-beam
+PASS mps-lens-biconvex
+PASS mps-lens-plano-convex
+PASS mps-lens-biconcave
+PASS mps-lens-plano-concave
+PASS mps-lens-meniscus
+PASS mps-pulse-point
+PASS mps-pulse-line
+PASS mps-pulse-uniform
+PASS mps-pulse-gaussian
+{
+  "passed": true,
+  "application_version": "0.2.0.dev6",
+  "engine_version": "0.2.0.dev3",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "qt_platform": "cocoa",
+  "native": true,
+  "scope": "Programmatic packaged-example widgets/editor/worker, references/exports/offline reopen; matched CPU/MPS only. Event-pump workflow is not GUI latency, independent physics, human/AX or bundle acceptance.",
+  "backends": [
+    "cpu",
+    "mps"
+  ],
+  "active_case": "mps-pulse-gaussian",
+  "comparisons": [
+    {
+      "slug": "painted-aperture",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.3194138520921115e-06
+    },
+    {
+      "slug": "uniform-beam",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.792907707771519e-06
+    },
+    {
+      "slug": "gaussian-beam",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.705693077587057e-06
+    },
+    {
+      "slug": "lens-biconvex",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 3.0909839097148506e-06
+    },
+    {
+      "slug": "lens-plano-convex",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.806194061122369e-06
+    },
+    {
+      "slug": "lens-biconcave",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 3.1242898330674507e-06
+    },
+    {
+      "slug": "lens-plano-concave",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.8550380193337332e-06
+    },
+    {
+      "slug": "lens-meniscus",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 3.2594666663499083e-06
+    },
+    {
+      "slug": "pulse-point",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Finished"
+      ],
+      "cpu_mps_l2": 2.330438292119652e-06
+    },
+    {
+      "slug": "pulse-line",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Finished"
+      ],
+      "cpu_mps_l2": 2.6493869427213212e-06
+    },
+    {
+      "slug": "pulse-uniform",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.4945934455899987e-06
+    },
+    {
+      "slug": "pulse-gaussian",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.5797464786592172e-06
+    }
+  ],
+  "sources_unchanged_during_run": true
+}

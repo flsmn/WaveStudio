@@ -49,6 +49,19 @@ Für Version 0.1 entfallen Polarisation, Dispersion, nichtlineare Materialien, r
 
 Spätere Optionen sind freies Malen und Bildimport, weitere Linsen und Prismen, weitergehende Spiegelmodelle, ein Komfortwerkzeug für Spalte, homogene Strahlen, Gaußstrahlen, Pulse, Videoexport, fortsetzbare Simulationszustände, sequenzielle Parameterreihen, Fourier-Auswertung, vollständige Felddatenexporte und zusätzliche Randbedingungen oder Modelle. Diese Optionen sind keine Zusage für die nächste Version. 3D liegt außerhalb des ersten Projektumfangs. Parallele Simulationen gehören auch langfristig nicht zum vorgesehenen Funktionsumfang.
 
+### 2.4 Festgelegter Funktionsumfang für Version 0.2
+
+Am 19. Oktober 2026 wurden aus den späteren Optionen vier Bereiche für Version 0.2 ausgewählt:
+
+| ID | Festgelegter Umfang |
+| --- | --- |
+| V02-F01 | Freies Malen und Bildimport für eigene Hindernisse und Materialbereiche. |
+| V02-F02 | Weitere Strahlquellen; der Entwicklungsplan konkretisiert homogene Strahlen und Gaußstrahlen. |
+| V02-F03 | Weitere Linsen; der Entwicklungsplan konkretisiert plankonvexe, bikonkave, plankonkave und Meniskuslinsen zusätzlich zur bestehenden bikonvexen Linse. |
+| V02-F04 | Pulsbetrieb für jede bestehende und neue Quelle. Räumlicher Quelltyp und zeitlicher Verlauf sind unabhängig wählbar. |
+
+Der [Entwicklungsplan für 0.2](DEVELOPMENT_PLAN_0.2.md) enthält den vorgeschlagenen technischen Zuschnitt, Arbeitspakete, Abhängigkeiten und Abnahmekriterien. Abschnitt 2.3 bleibt die historische Abgrenzung von Version 0.1; die übrigen dort genannten Optionen sind nicht automatisch Teil von 0.2. Der laufende Bearbeitungsstatus steht in [ROADMAP.md](ROADMAP.md). Die bestehenden Anforderungen an Lebenszyklus, nachvollziehbare Messungen, sichere Projektdateien und begrenzte Ressourcen gelten auch für die Erweiterungen.
+
 ## 3 Zentrale Nutzungsszenarien
 
 ### 3.1 Einen eigenen Versuch auswerten

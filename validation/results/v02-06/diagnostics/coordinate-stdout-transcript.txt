@@ -1,0 +1,5 @@
+Transcribed from native temporary runner stdout returned by exec/write_stdin, not a separately captured raw log. Instrumentation snapshot: coordinate-runner.py.txt.
+
+DEBUG BEGIN (22.539454190236388, 16.809620628855797) last (-1.4605458097636124, -7.1903793711442034) range [[-1948.298591569354, 1996.298591569354], [-2503.4183489572306, 2551.4183489572306]] size QSize(403, 338)
+DEBUG MOVE (22.539454190236388, 16.809620628855797) changed 0
+DEBUG END (-1.4605458097636124, -7.1903793711442034)

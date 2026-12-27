@@ -1,0 +1,14 @@
+{
+  "id":"V02-06-integrated-v1",
+  "established":"2026-10-20 before integrated acceptance measurements",
+  "parent":"V02_ACCEPTANCE_V1.md",
+  "examples":{"new_count":12,"legacy_count":3,"numerical_budget_mib":512,"max_axis_cells":4096,"cpu_mps_relative_l2":0.001,"comparison_steps":640},
+  "resources":{"source_axis":4096,"canonical_axis":2048,"aggregate_assets":4,"aggregate_asset_axis":2000,"aggregate_pixels":16000000,
+    "paint_transactions":140,"history_transactions":100,"history_bytes":67108864,"grid_axis":1024,
+    "warmup_seconds":2,"observe_seconds":10,"gui_gap_ms":250,"pause_ms":250,"handler_ms":250,"first_frame_seconds":10,
+    "reset_release_ms":2000,"shutdown_ms":2000,"rss_peak_bytes":2147483648,"mps_driver_bytes":2147483648,
+    "working_bytes":134217728},
+  "resource_scope":"Actual native Qt exec loop and editor worker, max PNG decode/2048 canonical import, aggregate 16M material pixels, 140 paint/erase controller transactions plus real viewport strokes, one active+latest pending preparation, cancellation/project switch, two views and source/lens scene. Default numerical budget unchanged. RSS and overlapping MPS allocations reported separately; no summation. Fixture PNG generation and initial startup are reported separately from timed actions.",
+  "inherited_limits":"250-ms GUI/pause and 2-GiB RSS/driver, 2-s release/shutdown from existing Balanced policy; no relaxation. History/import/canonical limits from CONTRACT_0.2. Standalone decoder RSS remains a separate inherited 384-MiB gate.",
+  "acceptance":"Functional checks, backend equality and resource observations are separate from quantitative source/lens gates. Retained failed numerical gates must prevent release readiness. Human VoiceOver, clean-machine and actual-wheel/bundle checks remain explicit uncompleted scopes until exercised."
+}

@@ -10,19 +10,23 @@ Wave Studio provides the editor, simulation controls, visualization and project 
 
 ## Project status
 
-The current source version is **0.1.0**, paired with **WaveSimulator2D 0.1.0.dev5**. This is an experimental application under active development, with local validation on an Apple M1 Mac with 8 GiB of memory. Windows and Linux packaging and acceptance are pending.
+The current source version is **0.2.0rc1**, paired with **WaveSimulator2D 0.2.0.dev3**. This is an experimental application under active development, with local validation on an Apple M1 Mac with 8 GiB of memory. Windows and Linux packaging and acceptance are pending.
+
+The source now saves project format 2 and migrates version-1 files in memory. Masks now support painting, erasing, PNG/JPEG import and simulation. The editor supports all four source profiles in Continuous/Pulse modes, directional beam handles, scheduled source states and explicit pulse/detector timing. See [source editing](docs/SOURCES.md). The [extended lens family](docs/LENSES.md) is integrated; its quantitative wave-field gate and coarse-grid beam qualification remain open. See the [source API and limits](../WaveSimulator2D/docs/SOURCES_0.2.md) and [0.2 roadmap](docs/ROADMAP.md). See [mask editing](docs/MASKS.md). See [project format 2](docs/PROJECT_FORMAT_2.md).
+
+The twelve new [integrated experiments](docs/EXPERIMENTS_0.2.md) demonstrate painted apertures, both beam profiles, five lenses and four pulse profiles at the unchanged default resource limits. Their measurements are demonstrations, with the open accuracy findings documented in [V02-06 acceptance](validation/V02_06_RESULTS.md).
 
 The first macOS release is available from [GitHub Releases](https://github.com/flsmn/WaveStudio/releases/tag/v0.1.0). It is an experimental Apple Silicon build, ad-hoc signed and not notarized. Windows/Linux and Intel Mac packages are not provided. Numerical quality presets are resolution suggestions, not accuracy certificates for arbitrary experiments.
 
 ## Features
 
-- **Scene editor:** point and finite line sources, rectangular and polygonal materials, opaque walls and biconvex lenses. Edit exact parameters, drag objects and handles, draw polygons, duplicate objects, and use Undo/Redo.
+- **Scene editor:** point, finite line, uniform and Gaussian sources with continuous/Hann-pulse timing; rectangular and polygonal materials, opaque walls and five plane/spherical lens templates with shared geometry. Edit exact parameters, drag objects and handles, draw polygons, duplicate objects, and use Undo/Redo.
 - **Simulation controls:** Run, Pause, single Step and Reset; selectable compute device; Economical and Performance modes; configurable grid, time step, damped boundary and resource limits.
 - **Visualization:** signed field, material map and live intensity preview; independent display ranges; an optional synchronized second view; distance and angle measurements; light/dark themes and adjustable text size.
 - **Passive detectors:** point and line probes with configurable settling times and finite measurement windows. Switch between mean field-square intensity and instantaneous signed field samples.
 - **Reference comparisons:** retain up to four completed measurements with their scene and run metadata, and compare profiles on a shared raw or normalized scale.
 - **Project files and exports:** validated, versioned `.wave.json` files, periodic recovery, PNG snapshots with metadata, and CSV profiles with raw values and measurement provenance.
-- **Editable examples:** double slit, refraction and a biconvex lens, available from the File menu and as [packaged project files](src/wave_studio/data/examples/).
+- **Editable examples:** 15 projects in Classic, Masks, Beams, Lenses and Pulses, available from File → Examples and as [packaged project files](src/wave_studio/data/examples/).
 
 ## Download for macOS
 
@@ -36,7 +40,7 @@ This build targets Apple Silicon (arm64). Its bundled libraries require **macOS 
 
 - **Python 3.12** (`>=3.12,<3.13`) and Git.
 - A desktop environment capable of running Qt.
-- The matching WaveSimulator2D source checkout. The application currently pins engine version `0.1.0.dev5`.
+- The matching WaveSimulator2D source checkout. The application currently pins engine version `0.2.0.dev3`.
 
 Runtime dependencies include PyTorch and NumPy through the engine, plus PySide6 and PyQtGraph. CPU execution is available; Apple MPS is exercised on the local Mac. Backend availability depends on the installed PyTorch build and hardware. Other platform/backend combinations require their own verification.
 
@@ -78,7 +82,7 @@ Use a fresh environment with directly installed PyPI wheels for reproducible bui
 
 ## First experiment
 
-1. Open **File → Examples** and choose **Double slit**, or start a new experiment and add objects from the scene panel.
+1. Open **File → Examples** and choose **Classic → Double slit**, or start a new experiment and add objects from the scene panel.
 2. Select an object to edit its coordinates, source parameters or material properties. Later material objects override earlier materials; walls block the field.
 3. Open **Simulation settings** to review the actual grid, compute device and estimated memory. Start with an affordable resolution.
 4. Press **Run**. Switch between Field, Material and Intensity, or enable **View → Second view** to inspect two quantities at once.
@@ -91,7 +95,7 @@ Detectors can be edited during a run: the changed detector starts a new measurem
 
 ## Measurements and numerical limits
 
-The model is **scalar, linear, two-dimensional and based on static materials**, with reference wave speed `c0 = 1`. Coordinates use a fixed project reference length. Source amplitude represents integrated forcing strength rather than optical power or prescribed displacement. The model does not describe polarization, material dispersion, absolute power or full 3D optics. The outer boundary is a damped zone, not a guaranteed reflection-free PML.
+The model is **scalar, linear, two-dimensional and based on static materials**, with reference wave speed `c0 = 1`. Coordinates use a fixed project reference length. Point amplitude is integrated forcing, line amplitude is forcing per length, and beam amplitude is incident vacuum displacement; none is optical power. The model does not describe polarization, material dispersion, absolute power or full 3D optics. The outer boundary is a damped zone, not a guaranteed reflection-free PML.
 
 The main intensity view is a live exponential preview of relative field squared. Detector intensity uses a finite-window mean; completing a window does not establish that the field has reached steady state. Signed probe field samples remain live after the intensity window completes. Display normalization does not change stored measurements. [Probe display and export semantics](docs/PROBE_DISPLAY.md) describe the two quantities and reference behavior.
 
@@ -153,10 +157,10 @@ Build on the target operating system, using the matching engine and application 
 ```sh
 python -m build --wheel --no-isolation ../WaveSimulator2D
 python -m build --wheel --no-isolation .
-python packaging/build_native.py --engine-wheel ../WaveSimulator2D/dist/wave_simulator_2d-0.1.0.dev5-py3-none-any.whl --studio-wheel dist/wave_studio-0.1.0-py3-none-any.whl --distpath dist/release-0.1.0
+python packaging/build_native.py --engine-wheel ../WaveSimulator2D/dist/wave_simulator_2d-0.2.0.dev3-py3-none-any.whl --studio-wheel dist/wave_studio-0.2.0rc1-py3-none-any.whl --distpath dist/v02-07-rc1
 ```
 
-PyInstaller bundles Python and the numerical runtime from the supplied wheels. The resulting application does not require the source repositories or a user-installed Python. The release build path is `dist/release-0.1.0/WaveStudio.app`; `dist/WaveStudio.app` is an older historical build. The published ZIP is built from this release path; intermediate `dist/` folders remain local and ignored.
+PyInstaller bundles Python and the numerical runtime from the supplied wheels. The resulting application does not require the source repositories or a user-installed Python. The development recipe above targets `dist/v02-07-rc1`; it produces a release candidate, with acceptance limits recorded in [V02-07](validation/V02_07_RESULTS.md). The published 0.1 release build path is `dist/release-0.1.0/WaveStudio.app`; `dist/WaveStudio.app` is an older historical build. The published ZIP is built from this release path; intermediate `dist/` folders remain local and ignored.
 
 The macOS release is arm64 and ad-hoc signed, without notarization. Clean-machine/minimum-OS acceptance, native accessibility completion and public signing remain open. Updates use manual download/replacement; Windows and Linux native builds are pending. See [development and builds](docs/DEVELOPMENT.md) and [macOS distribution status](docs/MAC_DISTRIBUTION.md) before distributing a bundle.
 

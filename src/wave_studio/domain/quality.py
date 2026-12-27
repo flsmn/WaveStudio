@@ -4,8 +4,8 @@ from fractions import Fraction
 from functools import reduce
 import math
 from wave_sim2d.dispersion import phase_drift
-from .project import SourceObject,MaterialObject,WallObject,LensObject
-from .resources import buffer_bytes,rejection
+from .project import SourceObject,MaterialObject,WallObject,LensObject,RasterMaskObject
+from .resources import buffer_bytes,rejection,project_buffer_bytes,project_rejection
 
 PRESETS={'Preview':(10,2,math.pi),'Balanced':(12,4,math.pi/2),'High Quality':(20,6,math.pi/4)}
 # Minimum visual resolution on the longer axis; numerical accuracy may need more.
@@ -34,15 +34,22 @@ class QualityEstimate:
 
 def measures(project):
     sources=[o for o in project.objects if isinstance(o,SourceObject)]
-    materials=[o for o in project.objects if isinstance(o,(MaterialObject,LensObject))]
-    wavelength=min((o.wavelength for o in sources),default=2.)
+    materials=[o for o in project.objects if isinstance(o,(MaterialObject,LensObject)) or isinstance(o,RasterMaskObject) and o.mode=='material']
+    wavelength=min((1/(1/o.wavelength+4/o.time.duration) if o.time.mode=='pulse' else o.wavelength
+                    for o in sources),default=2.)
     index=max((o.refractive_index for o in materials),default=1.)
     features=[]
     for obj in project.objects:
-        if isinstance(obj,WallObject):features.extend((obj.width,obj.height))
+        if isinstance(obj,SourceObject) and obj.profile in ('uniform','gaussian'):
+            features.append(obj.aperture if obj.profile=='uniform' else obj.waist_radius)
+        elif isinstance(obj,WallObject):features.extend((obj.width,obj.height))
+        elif isinstance(obj,RasterMaskObject):
+            asset=next(a for a in project.assets if a.digest==obj.asset_hash)
+            features.extend((obj.width/asset.width,obj.height/asset.height))
         elif isinstance(obj,LensObject):
-            if not 0<obj.aperture<2*obj.radius:raise ValueError('Lens aperture must be between zero and twice its radius.')
-            features.append(2*(obj.radius-math.sqrt(obj.radius**2-(obj.aperture/2)**2)))
+            geometry=obj.engine_lens
+            features.append(min(obj.aperture,geometry.minimum_thickness) if obj.geometry_version=='two_surface_v1' else
+                            2*(obj.radius-math.sqrt(obj.radius**2-(obj.aperture/2)**2)))
         elif isinstance(obj,MaterialObject):
             # Minimum support width: exact for convex material polygons, including rotated rectangles.
             for a,b in zip(obj.vertices,obj.vertices[1:]+obj.vertices[:1]):
@@ -82,7 +89,7 @@ def estimate(project,name,dx=None):
             target=dx*.9
         else:raise ValueError('Could not select a bounded quality grid.')
     nx,ny=round(s.width/dx),round(s.height/dx)
-    memory=buffer_bytes(nx,ny)
-    reason=rejection(s,nx,ny)
+    memory=project_buffer_bytes(project,nx,ny)
+    reason=project_rejection(project,nx,ny)
     supported=not reason
     return QualityEstimate(name,dx,nx,ny,memory,wavelength/(index*dx),feature/dx if feature else None,path,phase_drift(wavelength,index,dx,s.courant,path),supported,reason)

@@ -1,0 +1,550 @@
+{
+  "passed": true,
+  "application_version": "0.2.0rc1",
+  "engine_version": "0.2.0.dev3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "qt_platform": "cocoa",
+  "native": true,
+  "cases": [
+    {
+      "name": "Painted aperture",
+      "slug": "painted-aperture",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 192,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-painted-aperture",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Uniform beam",
+      "slug": "uniform-beam",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 210560,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-uniform-beam",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Gaussian beam",
+      "slug": "gaussian-beam",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 1861632,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-gaussian-beam",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Converging biconvex",
+      "slug": "lens-biconvex",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-biconvex",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Plano-convex",
+      "slug": "lens-plano-convex",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-plano-convex",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Diverging biconcave",
+      "slug": "lens-biconcave",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-biconcave",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Plano-concave",
+      "slug": "lens-plano-concave",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-plano-concave",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Meniscus",
+      "slug": "lens-meniscus",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-meniscus",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Point pulse propagation",
+      "slug": "pulse-point",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 192,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-point",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Line pulse propagation",
+      "slug": "pulse-line",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 7872,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-line",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Uniform pulse propagation",
+      "slug": "pulse-uniform",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-uniform",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Gaussian pulse propagation",
+      "slug": "pulse-gaussian",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 1535680,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-gaussian",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Painted aperture",
+      "slug": "painted-aperture",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 192,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-painted-aperture",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Uniform beam",
+      "slug": "uniform-beam",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 210560,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-uniform-beam",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Gaussian beam",
+      "slug": "gaussian-beam",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 1861632,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-gaussian-beam",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Converging biconvex",
+      "slug": "lens-biconvex",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-biconvex",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Plano-convex",
+      "slug": "lens-plano-convex",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-plano-convex",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Diverging biconcave",
+      "slug": "lens-biconcave",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-biconcave",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Plano-concave",
+      "slug": "lens-plano-concave",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-plano-concave",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Meniscus",
+      "slug": "lens-meniscus",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-meniscus",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Point pulse propagation",
+      "slug": "pulse-point",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 192,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-point",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Line pulse propagation",
+      "slug": "pulse-line",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 7872,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-line",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Uniform pulse propagation",
+      "slug": "pulse-uniform",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-uniform",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Gaussian pulse propagation",
+      "slug": "pulse-gaussian",
+      "backend": "mps",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 1535680,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-gaussian",
+      "frozen_reference_preserved": true
+    }
+  ],
+  "source_sha256": {
+    "note": "Frozen wheel identity is recorded in artifact-manifest.json."
+  },
+  "scope": "Programmatic packaged-example widgets/editor/worker, references/exports/offline reopen; matched CPU/MPS only. Event-pump workflow is not GUI latency, independent physics, human/AX or bundle acceptance.",
+  "image_decoder_checks": [
+    {
+      "format": "PNG",
+      "mask_sha256": "4c6a25191d336feca1f97b010a9164fde3d24de11fb22b797b78cb0fe9f8c3fa",
+      "original_removed": true
+    },
+    {
+      "format": "JPEG",
+      "mask_sha256": "4c6a25191d336feca1f97b010a9164fde3d24de11fb22b797b78cb0fe9f8c3fa",
+      "original_removed": true
+    }
+  ],
+  "backends": [
+    "cpu",
+    "mps"
+  ],
+  "active_case": "mps-pulse-gaussian",
+  "comparisons": [
+    {
+      "slug": "painted-aperture",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.3194138520921115e-06
+    },
+    {
+      "slug": "uniform-beam",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.6940904263028642e-06
+    },
+    {
+      "slug": "gaussian-beam",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.769703996818862e-06
+    },
+    {
+      "slug": "lens-biconvex",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 3.0070136745052878e-06
+    },
+    {
+      "slug": "lens-plano-convex",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.899105311371386e-06
+    },
+    {
+      "slug": "lens-biconcave",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 3.377569555595983e-06
+    },
+    {
+      "slug": "lens-plano-concave",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.9695816010644194e-06
+    },
+    {
+      "slug": "lens-meniscus",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 3.1639126518712146e-06
+    },
+    {
+      "slug": "pulse-point",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Finished"
+      ],
+      "cpu_mps_l2": 2.330438292119652e-06
+    },
+    {
+      "slug": "pulse-line",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Finished"
+      ],
+      "cpu_mps_l2": 2.6493869427213212e-06
+    },
+    {
+      "slug": "pulse-uniform",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.5235199245798867e-06
+    },
+    {
+      "slug": "pulse-gaussian",
+      "steps": 640,
+      "time": 40.0,
+      "statuses": [
+        "Emitting"
+      ],
+      "cpu_mps_l2": 2.579603687991039e-06
+    }
+  ],
+  "sources_unchanged_during_run": true
+}

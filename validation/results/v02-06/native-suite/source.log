@@ -1,0 +1,88 @@
+PASS cpu-point-continuous
+PASS cpu-point-pulse
+PASS cpu-line-continuous
+PASS cpu-line-pulse
+PASS cpu-uniform-continuous
+PASS cpu-uniform-pulse
+PASS cpu-gaussian-continuous
+PASS cpu-gaussian-pulse
+PASS mps-point-continuous
+PASS mps-point-pulse
+PASS mps-line-continuous
+PASS mps-line-pulse
+PASS mps-uniform-continuous
+PASS mps-uniform-pulse
+PASS mps-gaussian-continuous
+PASS mps-gaussian-pulse
+{
+  "passed": true,
+  "application_version": "0.2.0.dev6",
+  "engine_version": "0.2.0.dev3",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "qt_platform": "cocoa",
+  "native": true,
+  "backends": [
+    "cpu",
+    "mps"
+  ],
+  "comparisons": [
+    {
+      "profile": "point",
+      "mode": "continuous",
+      "steps": 160,
+      "superposition_relative_l2": 1.2444515959941782e-06,
+      "cpu_mps_relative_l2": 2.097692004099372e-06
+    },
+    {
+      "profile": "point",
+      "mode": "pulse",
+      "steps": 160,
+      "superposition_relative_l2": 1.1105755675089313e-06,
+      "cpu_mps_relative_l2": 3.252685701227165e-06
+    },
+    {
+      "profile": "line",
+      "mode": "continuous",
+      "steps": 160,
+      "superposition_relative_l2": 7.508681392209837e-07,
+      "cpu_mps_relative_l2": 1.8453149550623493e-06
+    },
+    {
+      "profile": "line",
+      "mode": "pulse",
+      "steps": 160,
+      "superposition_relative_l2": 1.0703230373110273e-06,
+      "cpu_mps_relative_l2": 2.928654566858313e-06
+    },
+    {
+      "profile": "uniform",
+      "mode": "continuous",
+      "steps": 160,
+      "superposition_relative_l2": 8.718994877199293e-07,
+      "cpu_mps_relative_l2": 2.2375227217708016e-06
+    },
+    {
+      "profile": "uniform",
+      "mode": "pulse",
+      "steps": 160,
+      "superposition_relative_l2": 9.831479701460921e-07,
+      "cpu_mps_relative_l2": 3.0799565138295293e-06
+    },
+    {
+      "profile": "gaussian",
+      "mode": "continuous",
+      "steps": 160,
+      "superposition_relative_l2": 8.614292141828628e-07,
+      "cpu_mps_relative_l2": 2.291087412231718e-06
+    },
+    {
+      "profile": "gaussian",
+      "mode": "pulse",
+      "steps": 160,
+      "superposition_relative_l2": 9.881412097456632e-07,
+      "cpu_mps_relative_l2": 3.028298806384555e-06
+    }
+  ],
+  "sources_unchanged_during_run": true,
+  "scope": "Programmatic source dialogs/viewport/editor/worker, exports and offline reopen. Matched backend and relative-phase checks; no independent physics, human/AX, bundle or maximum-resource acceptance."
+}

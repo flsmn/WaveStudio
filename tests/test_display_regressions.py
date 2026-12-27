@@ -43,6 +43,21 @@ def test_two_views_preserve_units_and_camera_on_display_change(window):
     assert a.viewPixelSize()[0]==pytest.approx(b.viewPixelSize()[0],rel=.01)
 
 
+def test_repeated_project_and_dual_view_layout_does_not_expand_the_camera(window):
+    from PySide6.QtTest import QTest
+    w=window;w.resize(1180,820)
+    p=Project(settings=SimulationSettings(width=48,height=48,dx=.25),objects=())
+    for i in range(16):
+        w.replace_project(p);QApplication.processEvents()
+        w.commit(replace(w.project,display=replace(w.project.display,secondary_visible=True)))
+        w.properties.setText(('Long layout-changing object description '*(1+i%3)))
+        QApplication.processEvents();QTest.qWait(10)
+        a,b=w.plot.getViewBox(),w.second.getViewBox()
+        assert max(r[1]-r[0] for r in a.viewRange())<4*48
+        assert [sum(r)/2 for r in a.viewRange()]==pytest.approx([24,24],abs=.01)
+        assert a.viewPixelSize()[0]==pytest.approx(b.viewPixelSize()[0],rel=.01)
+
+
 
 def test_large_text_controls_and_dialog_buttons_stay_accessible(window,tmp_path):
     w=window;w.resize(980,660)

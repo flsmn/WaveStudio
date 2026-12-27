@@ -20,7 +20,10 @@ def test_configured_budgets_admit_balanced_and_high_without_changing_quality(mon
     p=replace(p,settings=replace(p.settings,buffer_limit_mib=768))
     e=estimate(p,'Balanced');assert e.supported and e.dx==baseline.dx
     # Admission/propagation without allocating millions of cells in unit tests.
-    monkeypatch.setattr(compiler,'prepare_scene',lambda grid,*args:grid)
+    def admitted(grid,*args,source_buffer_limit_bytes):
+        assert 0<source_buffer_limit_bytes<=128*1024**2
+        return grid
+    monkeypatch.setattr(compiler,'prepare_scene',admitted)
     g=compile_project(replace(p,settings=replace(p.settings,quality='Balanced',dx=e.dx)))
     assert (g.nx,g.ny)==(3780,2268) and g.estimated_bytes==617258880
     p=replace(p,settings=replace(p.settings,buffer_limit_mib=1536))

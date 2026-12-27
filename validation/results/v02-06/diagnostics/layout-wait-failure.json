@@ -1,0 +1,301 @@
+{
+  "passed": false,
+  "application_version": "0.2.0.dev6",
+  "engine_version": "0.2.0.dev3",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "qt_platform": "cocoa",
+  "native": true,
+  "cases": [
+    {
+      "name": "Painted aperture",
+      "slug": "painted-aperture",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 192,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-painted-aperture",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Uniform beam",
+      "slug": "uniform-beam",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 210560,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-uniform-beam",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Gaussian beam",
+      "slug": "gaussian-beam",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 1861632,
+      "window": [
+        40,
+        56
+      ],
+      "example_id": "v02-gaussian-beam",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Converging biconvex",
+      "slug": "lens-biconvex",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-biconvex",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Plano-convex",
+      "slug": "lens-plano-convex",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-plano-convex",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Diverging biconcave",
+      "slug": "lens-biconcave",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-biconcave",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Plano-concave",
+      "slug": "lens-plano-concave",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-plano-concave",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Meniscus",
+      "slug": "lens-meniscus",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        48,
+        64
+      ],
+      "example_id": "v02-lens-meniscus",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Point pulse propagation",
+      "slug": "pulse-point",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 192,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-point",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Line pulse propagation",
+      "slug": "pulse-line",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 7872,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-line",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Uniform pulse propagation",
+      "slug": "pulse-uniform",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 185024,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-uniform",
+      "frozen_reference_preserved": true
+    },
+    {
+      "name": "Gaussian pulse propagation",
+      "slug": "pulse-gaussian",
+      "backend": "cpu",
+      "passed": true,
+      "grid": [
+        384,
+        384
+      ],
+      "source_buffer_bytes": 1535680,
+      "window": [
+        24,
+        72
+      ],
+      "example_id": "v02-pulse-gaussian",
+      "frozen_reference_preserved": true
+    }
+  ],
+  "source_sha256": {
+    "WaveStudio/src/wave_studio/__init__.py": "ef22b332c7fd1d224e2cfa3da550a3df7020b917639f9a721e1c022f482ca66c",
+    "WaveStudio/src/wave_studio/__main__.py": "36b5a27d5d539a7c38f378c1e12a10d3f14f453cb2d1fbc31668bc85d5319d9c",
+    "WaveStudio/src/wave_studio/app.py": "023afb7c15f85e196e6e6d6d35a7b147aa68eb1fdd4da20d2e6d961b66f810b0",
+    "WaveStudio/src/wave_studio/checks.py": "9e12661b206f1325cbe69f755f9dd7c2c4dc11a372f37b49a83ead54129d3e2d",
+    "WaveStudio/src/wave_studio/domain/__init__.py": "0dec3da80e585b3b524b2d9870a0f00d1a06299bd6add3c063f8c9a9c3705e9e",
+    "WaveStudio/src/wave_studio/domain/assets.py": "67e8fafe3f80ea870fc82212fe171998aabc9e239b18f0026b2c626350880052",
+    "WaveStudio/src/wave_studio/domain/colors.py": "4098ab19298d2f0c5bbde9e021fb82a7e4024eeeea9301ff450b104aadedfb14",
+    "WaveStudio/src/wave_studio/domain/history.py": "f3c608a82bbef775e6def634d69bd9ef5e4580f2f82a0d4a4ddb885b95bab69f",
+    "WaveStudio/src/wave_studio/domain/painting.py": "c8363e18453422e974bc905ac8b25c541a65de9f877ca42df38fb4e3437f8962",
+    "WaveStudio/src/wave_studio/domain/profiles.py": "b5b02625dee106f33ebd7b7f69d109a63ebac6fdd5492b1a5570d78481db8732",
+    "WaveStudio/src/wave_studio/domain/project.py": "3ea3327f8c501276e83a4c2307e7f535b4a3f82c3306291809b49024d95055d5",
+    "WaveStudio/src/wave_studio/domain/quality.py": "19f703fecb1e8afb2a606007ab6f8ac5923d7e9921df38e55b17ee77806b62f2",
+    "WaveStudio/src/wave_studio/domain/resources.py": "79c858025b78bd802af5272fed7256a3aa92e7fa6b80e3caaa8b561b0958c294",
+    "WaveStudio/src/wave_studio/examples.py": "9dde34b71ea6ab9b420b0ac44050631de49d82dd8c155b95aadfaa51e10d26fe",
+    "WaveStudio/src/wave_studio/integrated_checks.py": "8fb00b6d1807b45f6565286f440960b4da6277347a0d23acf8001edbc39563d8",
+    "WaveStudio/src/wave_studio/integrated_resources.py": "9fdd345efb2f87aaa2582b16c97c6b6bcb3da0f985845d6237cf94271c658b85",
+    "WaveStudio/src/wave_studio/lens_checks.py": "315f5502c0297b336ea9ada5314015c11b54338140ca561cd6f7e55278f67b9b",
+    "WaveStudio/src/wave_studio/mask_checks.py": "ed6a56918794d3f98e89718d8a853eba3353f800796afd6701d2f751c5febde2",
+    "WaveStudio/src/wave_studio/performance.py": "bd5e0fbcdaf577a821d0f86151d3c483f16ab777faaac63bfb3b18089003310b",
+    "WaveStudio/src/wave_studio/persistence/__init__.py": "7be882dda1190dbb25e3291dceabac2d2d85ea61115db5a825e5d5f016baeee3",
+    "WaveStudio/src/wave_studio/persistence/exports.py": "f32bcd0b4512183620d91329844176cef6ac232c3ce5ef6a2dc248a1650bbfab",
+    "WaveStudio/src/wave_studio/persistence/image_import.py": "ef4475b20b858f589c7fb84cdb2b1f6729d29060a86c85cbb31b8c2bb08872a5",
+    "WaveStudio/src/wave_studio/persistence/mask_assets.py": "e339646d78a23780261e34df51e87c91d0f1aa7b9e8aed8f1488698e2e80ae0e",
+    "WaveStudio/src/wave_studio/persistence/projects.py": "fddda382ed19557a0dd1ec28cbfdd346300ed9393c0c964d5fdb7d700fedbb64",
+    "WaveStudio/src/wave_studio/simulation/__init__.py": "fde94fda7314e5fb59e5b2eb2a673606be1db9fd625f56fecdb1a90c3d5414ad",
+    "WaveStudio/src/wave_studio/simulation/activity.py": "fd57bdc056455140b4ca42f73df484e50297361f9f819f07e1da65ae43e95752",
+    "WaveStudio/src/wave_studio/simulation/compiler.py": "fb2991e622eb55cb587dde087fa6c300e9cf66ef7ed3605e0a843a04aa327a02",
+    "WaveStudio/src/wave_studio/simulation/lifecycle.py": "b7db20808db5278621c2699a3f1a120387a8249021da17dbd4e896b4e3d46bfe",
+    "WaveStudio/src/wave_studio/simulation/preparation.py": "40f4d3933d31200773c53d84e0834f19762f5dd65d3cc53d86879bdc012e24a0",
+    "WaveStudio/src/wave_studio/simulation/rates.py": "c5d1327c15e276dc8b59e40c4531e0fa52b72619513c6a2064b6972c8b87e8d2",
+    "WaveStudio/src/wave_studio/simulation/source_timing.py": "95532fc5a7df94e58700da6aec715c5ec473000009355fa05c76761a071712e1",
+    "WaveStudio/src/wave_studio/simulation/specifications.py": "9dd4dcd772744972d02feeee07b922319c1b209fb59754473534b0d3734f0568",
+    "WaveStudio/src/wave_studio/simulation/worker.py": "8d25c138efffab8ebd422cd9d539fc63975810b59f300325f03ccf01e5940b12",
+    "WaveStudio/src/wave_studio/source_checks.py": "fc1e0fca4a007e7cae2e9eb900221429811e24918dff50eb82f62fdae50313fc",
+    "WaveStudio/src/wave_studio/ui/__init__.py": "368ec4058bbe09e180abd9b6f3303a13a439dc7877a3a9d283a7e93aeaecdac8",
+    "WaveStudio/src/wave_studio/ui/colors.py": "85ac2802b853cb72ab65b39fa6fbe1de4edf5b20429b9c61eb31627a723df57e",
+    "WaveStudio/src/wave_studio/ui/dialogs.py": "51a5ad1b578a01d5920b5c74767452e595d7fb937b53e34f9f406c2f8a3d1474",
+    "WaveStudio/src/wave_studio/ui/editor.py": "e8d5bfb6ed4232f2001d668851850f86ddcf727fb71b88314e29726daea93393",
+    "WaveStudio/src/wave_studio/ui/flow_layout.py": "073f60eba791834d6540b04d88f6cc1dfac9c7a0b65828a735ede462c46294f5",
+    "WaveStudio/src/wave_studio/ui/lens_dialog.py": "c55fac02125f4f37e9699ba725d14cf5765e39102ae70ce3a90895b15070665b",
+    "WaveStudio/src/wave_studio/ui/lenses.py": "d876b971d7fc812faa679259631b2c51f7b11f40e19740db8330f73bd76ed90b",
+    "WaveStudio/src/wave_studio/ui/main_window.py": "70af8690fcce4a3832bb0764c0afff3651da0299e8dc153d4bebd50303b84b0d",
+    "WaveStudio/src/wave_studio/ui/mask_dialogs.py": "4ef90ec86001a3e130e50dce1095a5bda51bfc96d2d6af8d580067dc615642a7",
+    "WaveStudio/src/wave_studio/ui/masks.py": "7991b8d675b54c84bb4984f75ec0d804e050c240aeb0af358b8f0adf81341270",
+    "WaveStudio/src/wave_studio/ui/numbers.py": "29a42443835c429d247e6c4a8d87ab5165bbb2661f953fe7e4dc6fe98e28f3da",
+    "WaveStudio/src/wave_studio/ui/source_dialog.py": "7b2e0c3ae856689818db23aeee7f34ec592ea3534ac8e381cbb20af6fc4a8e7d",
+    "WaveStudio/src/wave_studio/ui/sources.py": "9f9f90cc57931997552847ed9c390f4737a7a7de6ee36e7a85f021449e5fabf2",
+    "WaveStudio/src/wave_studio/ui/strings.py": "6cbc1ec259a0a6193d92a46925ca2dde794846b3b299d9cf9faf6e0be29b2e0e",
+    "WaveStudio/src/wave_studio/validation_support.py": "55d3a202027e5b896b67cec2e047689e220d864b229b467fb039025f604a24de",
+    "WaveStudio/src/wave_studio/data/examples/biconvex-lens.wave.json": "1b2b3129d9e6be1e7783462a2a924692185a33cd0fda3f7600e673687e7ac690",
+    "WaveStudio/src/wave_studio/data/examples/double-slit.wave.json": "a5edb4821738141032c4e4f11efd8b42077151c76ef17c022f83c8663a7180f1",
+    "WaveStudio/src/wave_studio/data/examples/gaussian-beam.wave.json": "5088f1c7017c2156757f1667728e401649cdb9e2884739a8473787daf635ea26",
+    "WaveStudio/src/wave_studio/data/examples/lens-biconcave.wave.json": "538bf6914616597a8adbe49efe7d7b2ab2ecaf20943d5f2f2ed7e602fd7de2a6",
+    "WaveStudio/src/wave_studio/data/examples/lens-biconvex.wave.json": "8255f915ececd22dc47f3ec269c2bce3a5397f3dbaf293f05ec699c3d0877c86",
+    "WaveStudio/src/wave_studio/data/examples/lens-meniscus.wave.json": "ec1b481c393d359c2d13a1acc9c49aee21ca649cef0a2aece101b196beb46601",
+    "WaveStudio/src/wave_studio/data/examples/lens-plano-concave.wave.json": "8b20def624010d3896154f1dd1191e6adb945b42cebbe928e4a86b6da85257b5",
+    "WaveStudio/src/wave_studio/data/examples/lens-plano-convex.wave.json": "88e87dcadaa6c8122d59cc7e868cf3f87b88e4d856eb4e2c7b4d9e47e8e3e87f",
+    "WaveStudio/src/wave_studio/data/examples/painted-aperture.wave.json": "49f8e24529270cbc31400a823c90f8a2f65bed70a83a3df0bcca885a592df6aa",
+    "WaveStudio/src/wave_studio/data/examples/pulse-gaussian.wave.json": "c7b8ceb95681435d307d66d96e76c90eaba4aa71e1067d11af5c5d40fb35a0ac",
+    "WaveStudio/src/wave_studio/data/examples/pulse-line.wave.json": "c7523986c1910b89d4271be80453de0b4715b4508502e23edd3f572877ce9738",
+    "WaveStudio/src/wave_studio/data/examples/pulse-point.wave.json": "3ff72730f1527e430c774fa474a7f9f2cb3a729cf67d743e7bc2794cab82e5e3",
+    "WaveStudio/src/wave_studio/data/examples/pulse-uniform.wave.json": "a90ba70517458fb001e8083a663b49c8d2babe9e57795de8b858c3d2c32e1f4f",
+    "WaveStudio/src/wave_studio/data/examples/refraction.wave.json": "279e08b01bdb6c5101f94a6c3f8266b7854197b0bab97497cecbca34b4431824",
+    "WaveStudio/src/wave_studio/data/examples/uniform-beam.wave.json": "bb472c586992a3318b68a3a28bf8252a3302f40ca70fc467eb00b87ebd7aefcc",
+    "WaveSimulator2D/wave_sim2d/__init__.py": "1e1cf7c05ae7abe55882d61baa1b4dee5244c6bd126ef6a05baacea68c3ca58e",
+    "WaveSimulator2D/wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "WaveSimulator2D/wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "WaveSimulator2D/wave_sim2d/geometry.py": "4e38e94a27e1c229d40ba6d9c3bd383c2f67931b88f6fd8ae893a698b3a8ec8e",
+    "WaveSimulator2D/wave_sim2d/lenses.py": "1d404bf92d33f84864712691e8d5d1e337a3065528b05f635b5d56de1debc025",
+    "WaveSimulator2D/wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "WaveSimulator2D/wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "WaveSimulator2D/wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360",
+    "WaveSimulator2D/wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "WaveSimulator2D/wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "WaveSimulator2D/wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc",
+    "WaveStudio/pyproject.toml": "5814f8fd06cc9c725c03a8aaa5cf53d0164e984c379adcec17e19be4fd3c14ea",
+    "WaveSimulator2D/pyproject.toml": "57a338d0d2a1f58a01f403c38ee638d5302c6e938a455e5ec535990a1b5e2a48"
+  },
+  "scope": "Programmatic packaged-example widgets/editor/worker, references/exports/offline reopen; matched CPU/MPS only. Event-pump workflow is not GUI latency, independent physics, human/AX or bundle acceptance.",
+  "backends": [
+    "cpu",
+    "mps"
+  ],
+  "active_case": "mps-painted-aperture",
+  "error": "AssertionError",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveStudio/src/wave_studio/integrated_checks.py\", line 72, in run_integrated_workflow\n    assert mask.asset_hash!=old_hash and old_hash in {a.digest for a in w.project.assets}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

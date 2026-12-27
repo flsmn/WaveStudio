@@ -17,3 +17,7 @@ The selected [dev13 distribution inventory](../validation/results/native-dev13/m
 - Updates use manual download/replacement. An automatic updater is not required.
 
 The bundle excludes validation-only SciPy, OpenCV, Matplotlib, TorchVision/TorchAudio and Qt WebEngine. Recheck final artifacts after dependency changes. Windows/Linux native builds and acceptance remain deferred. Build commands and implementation bounds are in [DEVELOPMENT.md](DEVELOPMENT.md); historical report provenance is in the [validation index](../validation/README.md).
+
+## 0.2 candidate
+
+See [V02-07 results](../validation/V02_07_RESULTS.md) for the exact candidate pair, artifact hashes, offline bundle checks and remaining release gates. The candidate uses ad-hoc signing and requires manual installation. A clean second Mac and minimum-OS verification remain outstanding.

@@ -1,0 +1,25 @@
+{
+  "studio": "0.2.0rc1",
+  "engine": "0.2.0.dev3",
+  "platform": "macOS arm64",
+  "declared_minimum_macos": "26.0",
+  "verified_os": "27.2.1",
+  "signing": "ad hoc",
+  "release_accepted": false,
+  "wheels": {
+    "wave_simulator_2d-0.2.0.dev3-py3-none-any.whl": "48f04c2db26087d61edac9266e5af850a220fd7463bb2da106df6dda4b505897",
+    "wave_studio-0.2.0rc1-py3-none-any.whl": "3c85a674c13576f04c92140e245dce2118bf02a72cfd884ad3f9118cec2f2ffd"
+  },
+  "bundle_workflow_sha256": "2fb3e9fb98a6121a0746cb824a393bebe99c086171cb8f8859297a1dc1a8abae",
+  "macos_zip": {
+    "name": "WaveStudio-0.2.0rc1-macos-arm64.zip",
+    "sha256": "fbbd80792a349d674bf84b7b3c08ba66a06eb0e40978279182a74508b881b882",
+    "bytes": 193462978
+  },
+  "regression": {
+    "tests": 330,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

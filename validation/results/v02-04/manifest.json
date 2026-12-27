@@ -1,0 +1,170 @@
+{
+  "date": "2026-10-20",
+  "application_version": "0.2.0.dev4",
+  "engine_version": "0.2.0.dev2",
+  "git_base": "41ae6d07bc99045cc899f1e636725231687c8591",
+  "scope": "Programmatic source dialogs/viewport/editor/worker, exports and offline reopen. Matched backend and relative-phase checks; no independent physics, human/AX, bundle or maximum-resource acceptance.",
+  "artifacts": [
+    {
+      "path": "pytest.xml",
+      "original_path": "local-results/v02-04/pytest.xml",
+      "sha256": "068f18403093612c450f2ec881e0590fe386a034261f129480b7c1d7bbbe4cc3"
+    },
+    {
+      "path": "existing-workflow-results.json",
+      "original_path": "local-results/v02-04/existing-workflow/workflow-results.json",
+      "sha256": "920418b8f6c118045c654362ad26887350721efa75e634d716223f6ba6ff2993"
+    },
+    {
+      "path": "source-workflow-results.json",
+      "original_path": "local-results/v02-04/native/source-workflow-results.json",
+      "sha256": "19bab7d8676557ef5f26b9155d6788ed5831f1f9a22fdac447f23dac1db95b4c"
+    },
+    {
+      "path": "gaussian-pulse-dialog.png",
+      "original_path": "local-results/v02-04/native/gaussian-pulse-dialog.png",
+      "sha256": "a3fd4f5dc4ecefa3846a0863a2c11a4324a2cb1959cecc8e2087c80b22c64bb6"
+    },
+    {
+      "path": "finished-pulse-editor.png",
+      "original_path": "local-results/v02-04/native/finished-pulse-editor.png",
+      "sha256": "6a0e631fcc9ca611100cc6117631a4a180ff8722bc295e5449b2e8f2fd7e02e0"
+    },
+    {
+      "path": "compact-1.png",
+      "original_path": "local-results/v02-04/native/compact-1.png",
+      "sha256": "8ebab22c0cc11c3aed23134d3cd480a5703f02109c1b6c9252d4feab6d2315b0"
+    },
+    {
+      "path": "compact-1.5.png",
+      "original_path": "local-results/v02-04/native/compact-1.5.png",
+      "sha256": "f808b1c475236a9332e9232e63247fa47a99ad16b12bba1dc13d58a9863efd3e"
+    },
+    {
+      "path": "compact-1.5-profile.png",
+      "original_path": "local-results/v02-04/native/compact-1.5-profile.png",
+      "sha256": "1baf2eb2780331e4470f17beb44dc37df0db9a12b407339ecc6f701c79109d90"
+    },
+    {
+      "path": "cpu-gaussian-pulse.wave.json",
+      "original_path": "local-results/v02-04/native/cpu-gaussian-pulse.wave.json",
+      "sha256": "cf5cf21c83ef93187421b30b4b91109ee2028113843d85c8e12484eade95cae1"
+    },
+    {
+      "path": "cpu-gaussian-pulse.csv",
+      "original_path": "local-results/v02-04/native/cpu-gaussian-pulse.csv",
+      "sha256": "157b438cc8bda63fdb77b0494b23a328ee06ab6fcd747fd388b293e3cef7e01f"
+    },
+    {
+      "path": "cpu-gaussian-pulse.png",
+      "original_path": "local-results/v02-04/native/cpu-gaussian-pulse.png",
+      "sha256": "aa0de21631b64690c405701d053bc603c69ee0904b9057565ddbed7f7d59c728"
+    }
+  ],
+  "source_sha256": {
+    "WaveStudio/src/wave_studio/__init__.py": "673f46f4e3209f86ecb1737f06d8605d6ba57f99df6d80fdb3fc319201398879",
+    "WaveStudio/src/wave_studio/__main__.py": "36b5a27d5d539a7c38f378c1e12a10d3f14f453cb2d1fbc31668bc85d5319d9c",
+    "WaveStudio/src/wave_studio/app.py": "cdba467ed3af3f44e03ee313e6480d1a006b9d452e23d62af411ecce786206ec",
+    "WaveStudio/src/wave_studio/checks.py": "9e12661b206f1325cbe69f755f9dd7c2c4dc11a372f37b49a83ead54129d3e2d",
+    "WaveStudio/src/wave_studio/domain/__init__.py": "0dec3da80e585b3b524b2d9870a0f00d1a06299bd6add3c063f8c9a9c3705e9e",
+    "WaveStudio/src/wave_studio/domain/assets.py": "67e8fafe3f80ea870fc82212fe171998aabc9e239b18f0026b2c626350880052",
+    "WaveStudio/src/wave_studio/domain/colors.py": "4098ab19298d2f0c5bbde9e021fb82a7e4024eeeea9301ff450b104aadedfb14",
+    "WaveStudio/src/wave_studio/domain/history.py": "f3c608a82bbef775e6def634d69bd9ef5e4580f2f82a0d4a4ddb885b95bab69f",
+    "WaveStudio/src/wave_studio/domain/painting.py": "c8363e18453422e974bc905ac8b25c541a65de9f877ca42df38fb4e3437f8962",
+    "WaveStudio/src/wave_studio/domain/profiles.py": "d1c4c907db831bf40ac0c083a9b6feb6dcac5c44b066980c898e9ad0b6dded54",
+    "WaveStudio/src/wave_studio/domain/project.py": "4c466a6edc66456a4273fba6d23e78b18b7616a61824d0f75f3cb3d3f82a3e27",
+    "WaveStudio/src/wave_studio/domain/quality.py": "f60d9e8c883c5fa6e874436a6ebca2f1bd1195464c17c51b779664e9678b6a7e",
+    "WaveStudio/src/wave_studio/domain/resources.py": "79c858025b78bd802af5272fed7256a3aa92e7fa6b80e3caaa8b561b0958c294",
+    "WaveStudio/src/wave_studio/examples.py": "028bbdd4faf2c508f50deb8ec0e4a4cd9fb463d20a4611e4cb3238523e59cb7e",
+    "WaveStudio/src/wave_studio/mask_checks.py": "ed6a56918794d3f98e89718d8a853eba3353f800796afd6701d2f751c5febde2",
+    "WaveStudio/src/wave_studio/performance.py": "bd5e0fbcdaf577a821d0f86151d3c483f16ab777faaac63bfb3b18089003310b",
+    "WaveStudio/src/wave_studio/persistence/__init__.py": "7be882dda1190dbb25e3291dceabac2d2d85ea61115db5a825e5d5f016baeee3",
+    "WaveStudio/src/wave_studio/persistence/exports.py": "f32bcd0b4512183620d91329844176cef6ac232c3ce5ef6a2dc248a1650bbfab",
+    "WaveStudio/src/wave_studio/persistence/image_import.py": "ef4475b20b858f589c7fb84cdb2b1f6729d29060a86c85cbb31b8c2bb08872a5",
+    "WaveStudio/src/wave_studio/persistence/mask_assets.py": "e339646d78a23780261e34df51e87c91d0f1aa7b9e8aed8f1488698e2e80ae0e",
+    "WaveStudio/src/wave_studio/persistence/projects.py": "fddda382ed19557a0dd1ec28cbfdd346300ed9393c0c964d5fdb7d700fedbb64",
+    "WaveStudio/src/wave_studio/simulation/__init__.py": "fde94fda7314e5fb59e5b2eb2a673606be1db9fd625f56fecdb1a90c3d5414ad",
+    "WaveStudio/src/wave_studio/simulation/activity.py": "fd57bdc056455140b4ca42f73df484e50297361f9f819f07e1da65ae43e95752",
+    "WaveStudio/src/wave_studio/simulation/compiler.py": "5de0fb8c217aa0f035321a6631f0a3d8d2eb9cc4c418f1262071402a43af21fd",
+    "WaveStudio/src/wave_studio/simulation/lifecycle.py": "b7db20808db5278621c2699a3f1a120387a8249021da17dbd4e896b4e3d46bfe",
+    "WaveStudio/src/wave_studio/simulation/preparation.py": "40f4d3933d31200773c53d84e0834f19762f5dd65d3cc53d86879bdc012e24a0",
+    "WaveStudio/src/wave_studio/simulation/rates.py": "c5d1327c15e276dc8b59e40c4531e0fa52b72619513c6a2064b6972c8b87e8d2",
+    "WaveStudio/src/wave_studio/simulation/source_timing.py": "95532fc5a7df94e58700da6aec715c5ec473000009355fa05c76761a071712e1",
+    "WaveStudio/src/wave_studio/simulation/specifications.py": "7fe60ef1183730b92fe8a324266eae25713276293e6a45767a1860c151c23735",
+    "WaveStudio/src/wave_studio/simulation/worker.py": "8d25c138efffab8ebd422cd9d539fc63975810b59f300325f03ccf01e5940b12",
+    "WaveStudio/src/wave_studio/source_checks.py": "fc1e0fca4a007e7cae2e9eb900221429811e24918dff50eb82f62fdae50313fc",
+    "WaveStudio/src/wave_studio/ui/__init__.py": "368ec4058bbe09e180abd9b6f3303a13a439dc7877a3a9d283a7e93aeaecdac8",
+    "WaveStudio/src/wave_studio/ui/colors.py": "85ac2802b853cb72ab65b39fa6fbe1de4edf5b20429b9c61eb31627a723df57e",
+    "WaveStudio/src/wave_studio/ui/dialogs.py": "9843a3353f8af084301dbd3f769c3290380c033ec09e1e19b53860b7f2f7caaa",
+    "WaveStudio/src/wave_studio/ui/editor.py": "e8d454383a3f558fcdf72d3ee74f194717acbdfebd958fe944a44bef0a4a30e6",
+    "WaveStudio/src/wave_studio/ui/flow_layout.py": "073f60eba791834d6540b04d88f6cc1dfac9c7a0b65828a735ede462c46294f5",
+    "WaveStudio/src/wave_studio/ui/main_window.py": "70af8690fcce4a3832bb0764c0afff3651da0299e8dc153d4bebd50303b84b0d",
+    "WaveStudio/src/wave_studio/ui/mask_dialogs.py": "4ef90ec86001a3e130e50dce1095a5bda51bfc96d2d6af8d580067dc615642a7",
+    "WaveStudio/src/wave_studio/ui/masks.py": "80b60a8b8761ae0957034e87b53eed417c35c2cf82c53b59a3ab12cec4c83218",
+    "WaveStudio/src/wave_studio/ui/numbers.py": "29a42443835c429d247e6c4a8d87ab5165bbb2661f953fe7e4dc6fe98e28f3da",
+    "WaveStudio/src/wave_studio/ui/source_dialog.py": "7b2e0c3ae856689818db23aeee7f34ec592ea3534ac8e381cbb20af6fc4a8e7d",
+    "WaveStudio/src/wave_studio/ui/sources.py": "9f9f90cc57931997552847ed9c390f4737a7a7de6ee36e7a85f021449e5fabf2",
+    "WaveStudio/src/wave_studio/ui/strings.py": "6cbc1ec259a0a6193d92a46925ca2dde794846b3b299d9cf9faf6e0be29b2e0e",
+    "WaveSimulator2D/wave_sim2d/__init__.py": "0c1f17e23cfda70255157e1c2b66fc44be34e06ca68ac9dbfb1b44e5ce7203b1",
+    "WaveSimulator2D/wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "WaveSimulator2D/wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "WaveSimulator2D/wave_sim2d/geometry.py": "44433fc9c2e4ee1a23e1ea2c0b93c63848fcb761b65305f94ab982ba653b5db6",
+    "WaveSimulator2D/wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "WaveSimulator2D/wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "WaveSimulator2D/wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360",
+    "WaveSimulator2D/wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "WaveSimulator2D/wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "WaveSimulator2D/wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc",
+    "WaveStudio/pyproject.toml": "6bca6c3a0d9339f4b5b9424a31d96d1d70b7d8cea4c11049451f2b8f11db8f03",
+    "WaveSimulator2D/pyproject.toml": "af701609c945efce2b19348c5d3c44b648f770ac427e21eff1adb63df4ffce6c"
+  },
+  "test_sha256": {
+    "WaveStudio/tests/test_activity.py": "ff2add33a97e9c39ab6d3fb038d41f0e6f6f27778e743607a3348f5c22ca7742",
+    "WaveStudio/tests/test_color_schemes.py": "30df0e676601e3aab6f24dc14ef6cc008d142fa85a9964d765ef7334019680ab",
+    "WaveStudio/tests/test_display_regressions.py": "d88cbf66289b47aa9f953c5f4545b9ecc58768cc5ae3d6be48bbede580b1ab81",
+    "WaveStudio/tests/test_editor_regressions.py": "f0f672c4d75f9f9342b9b9eb83c8f4d2e600d9848461b1a8ae63c6387bb02a83",
+    "WaveStudio/tests/test_format2.py": "62febfb5ddc342e3e21ccdf2c43aeda56bf04b5c09b19e4e99a6b80808d69473",
+    "WaveStudio/tests/test_lifecycle.py": "8278eb4e806e618cffe282f2d00b94b62e9a61606aeb540f9a1096e6099b6a14",
+    "WaveStudio/tests/test_mask_tools.py": "40ff4123746c9d30cc554bf54a9552216f5d415566deaac63f4fe230092dd0bb",
+    "WaveStudio/tests/test_number_editors.py": "a82e7ed54b3f817c9a84df6ec550e7b25c2533360162a689f2beb798f03c5d05",
+    "WaveStudio/tests/test_persistence.py": "9e77b7ccd49517b70c0deed73cbce797afaaa2d28142cfd1d19cad155ab42e02",
+    "WaveStudio/tests/test_probe_display.py": "fbf07b5ab4458326a22097f6ca197037707a0520a1dd6cf8ae3fd1fe4d26dea1",
+    "WaveStudio/tests/test_quality_regressions.py": "008051c975632354279d295ec1bae5aeaf7e14e5a5f66ac7a3c4784c8dade27f",
+    "WaveStudio/tests/test_quality_resolution.py": "d1e6ea74c46bf14cfdee8c0fa5eb3defa6cd4cb78ac34ed561d98b9b95ae0752",
+    "WaveStudio/tests/test_rates.py": "9f306ae0fead5b072709d4453c431fde4e7f36210d9c3b10d59747265226dac6",
+    "WaveStudio/tests/test_resource_limits.py": "f99aeccd3682a176f3b4ef80b33de57efa44d123fff2b8f8ac12888e3592ee35",
+    "WaveStudio/tests/test_settings_dimensions.py": "b266aeb252748ab201e13e3eab5eb7effa2d6bb107e70e7897a38b8a222cc34d",
+    "WaveStudio/tests/test_source_adapter.py": "052dcccfca6975eb4ea67004092fed5e44afe5488d96c41622ff902dd6e8a987",
+    "WaveStudio/tests/test_source_tools.py": "7669246d699a24a3ebb643a65d25b5144cccbca93682b25c5bd14d18bbc0bdc0",
+    "WaveStudio/tests/test_v02_bandwidth.py": "d7a3c86489219c1f85431dc18fd77e777f1e6b16b71f701a80318f75c31777d3",
+    "WaveStudio/tests/test_view_controls.py": "596ad95f87932a58ee0a5caf17c960229ae3dc0e265dddda00b41265425bde4d",
+    "WaveStudio/tests/test_worker.py": "e4262e1d48d21527d57f4831a759fc0aa7789edbbc2e28a5e9948a8ba65eb842"
+  },
+  "metadata_sha256": {
+    "WaveStudio/pyproject.toml": "6bca6c3a0d9339f4b5b9424a31d96d1d70b7d8cea4c11049451f2b8f11db8f03",
+    "WaveSimulator2D/pyproject.toml": "af701609c945efce2b19348c5d3c44b648f770ac427e21eff1adb63df4ffce6c"
+  },
+  "engine_v02_03_manifest_sha256": "5af0938d9f3a850ef80c466ca54f134f3d9517965c05b0787ae5a38b60e3172a",
+  "engine_runtime_unchanged": true,
+  "commands": [
+    "QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=$PWD/local-results/v02-04/mpl-cache .venv/bin/python -m pytest tests ../WaveSimulator2D/tests -q --junitxml=local-results/v02-04/pytest.xml",
+    ".venv/bin/python -m wave_studio --check-source-workflow local-results/v02-04/native",
+    "QT_QPA_PLATFORM=offscreen .venv/bin/python -m wave_studio --check-workflow local-results/v02-04/existing-workflow"
+  ],
+  "regressions": {
+    "passed": 273,
+    "source_editor_cases": 21
+  },
+  "native_cases": 16,
+  "max_cpu_mps_relative_l2": 3.252685701227165e-06,
+  "max_superposition_relative_l2": 1.2444515959941782e-06,
+  "runtime_versions_observed_after_checks": {
+    "studio": "0.2.0.dev4",
+    "engine": "0.2.0.dev2"
+  },
+  "retained_open_gates": [
+    "V02-03 A02-02 coarse continuous beam field error >5%",
+    "V02-06 integrated/resource/human accessibility acceptance",
+    "V02-07 bundle release"
+  ]
+}

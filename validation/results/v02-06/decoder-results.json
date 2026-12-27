@@ -1,0 +1,31 @@
+{
+  "policy": {
+    "id": "V02-02-mask-resource-v1",
+    "source_axis": 4096,
+    "canonical_axis": 2048,
+    "working_limit_bytes": 134217728,
+    "standalone_peak_rss_limit_bytes": 402653184,
+    "scope": "Maximum PNG decode and canonical conversion in a separate Qt/numpy process; no concurrent solver, GUI latency or maximum-history certification.",
+    "rationale": "The 128 MiB working reservation includes input/QBuffer, source decoder depth, target conversion and cached-plane/result headroom. The inherited 384 MiB standalone RSS gate leaves interpreter/Qt/numpy overhead. No timing acceptance is inferred."
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "source_pixels": [
+    4096,
+    4096
+  ],
+  "canonical_pixels": [
+    2048,
+    2048
+  ],
+  "input_bytes": 75754,
+  "reserved_working_bytes": 132272084,
+  "peak_rss_bytes": 274677760,
+  "elapsed_seconds": 0.12326262501301244,
+  "mask_hash": "23f2822d1f17d3895a3643ac90ee8813b00ca2b5f6fef37c732d1af9b06d0b36",
+  "source_sha256": {
+    "scripts/check_mask_resources.py": "0856d56a1624fd504505fc30e6b9e3898d97c9d04bab707e4563fedf70f7c12f",
+    "validation/plans/v02-mask-resource-v1.json": "7048cc28808d4480da9ad501200fc840637d88813a6baabfdf6d099bc2454704",
+    "src/wave_studio/persistence/image_import.py": "ef4475b20b858f589c7fb84cdb2b1f6729d29060a86c85cbb31b8c2bb08872a5"
+  },
+  "passed": true
+}

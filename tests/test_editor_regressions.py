@@ -163,3 +163,56 @@ def test_scene_rename_add_remove_history_preserves_selection_and_stopped_state(w
     w.selected=extra.id;w._rebuild_scene();w.delete_selected()
     assert w.tree.topLevelItemCount()==1 and w.selected is None
     assert not w.lifecycle.can_step
+
+
+def test_first_save_of_v1_informs_once_and_recovery_does_not_rewrite_original(window,tmp_path,monkeypatch):
+    from importlib.resources import files
+    from PySide6.QtWidgets import QMessageBox
+    from wave_studio.persistence.projects import load
+    import json
+    path=tmp_path/'legacy.wave.json'
+    original=files('wave_studio').joinpath('data','examples','double-slit.wave.json').read_bytes()
+    path.write_bytes(original)
+    w=window;w.replace_project(load(path),path)
+    assert path.read_bytes()==original
+    w.lifecycle.dirty=True;w._recover_save()
+    assert json.loads(w.recovery.read_bytes())['version']==2 and path.read_bytes()==original
+    notices=[]
+    monkeypatch.setattr(QMessageBox,'information',lambda *args:notices.append(args[2]))
+    assert w.save_project()
+    assert len(notices)==1 and 'format 2' in notices[0] and '0.1' in notices[0]
+    assert json.loads(path.read_bytes())['version']==2 and w.project.loaded_format==2
+    assert w.save_project() and len(notices)==1
+
+
+def test_open_of_unexecutable_geometry_leaves_current_project_and_file_intact(window,tmp_path,monkeypatch):
+    from PySide6.QtWidgets import QFileDialog
+    from wave_studio.domain.project import RasterMaskObject
+    from wave_studio.domain.assets import MaskAsset
+    from wave_studio.persistence.projects import save
+    from wave_studio.domain.project import LensObject
+    future=Project(objects=(LensObject.general(x=-1000),))
+    path=tmp_path/'future.wave.json';save(path,future)
+    original=path.read_bytes();before=window.project;scene=window.scene;identity=window.lifecycle.identity
+    monkeypatch.setattr(QFileDialog,'getOpenFileName',lambda *args:(str(path),''))
+    window.open_project()
+    deadline=time.monotonic()+5
+    while window.mask_tools.busy and time.monotonic()<deadline:
+        QApplication.processEvents();time.sleep(.005)
+    assert window.project is before and window.scene is scene and window.lifecycle.identity==identity
+    assert path.read_bytes()==original and 'preserved' in window.message.text()
+
+
+@pytest.mark.parametrize('damaged',[False,True])
+def test_unrestorable_recovery_survives_clean_close(window,damaged):
+    from wave_studio.domain.assets import MaskAsset
+    from wave_studio.domain.project import RasterMaskObject
+    from wave_studio.persistence.projects import save
+    from wave_studio.domain.project import LensObject
+    future=Project(objects=(LensObject.general(x=-1000),))
+    if damaged:window.recovery.write_bytes(b'{broken recovery')
+    else:save(window.recovery,future)
+    before=window.recovery.read_bytes()
+    window._offer_recovery()
+    window.lifecycle.dirty=False;window.close();QApplication.processEvents()
+    assert window.recovery.read_bytes()==before

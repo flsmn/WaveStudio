@@ -1,0 +1,100 @@
+{
+  "format": "wave-studio",
+  "version": 2,
+  "project": {
+    "id": "imported-experiment",
+    "name": "Imported aperture",
+    "reference_length": 1.0,
+    "detectors": [
+      {
+        "id": "49a77015-7e5c-477d-92a1-361b9fe13798",
+        "name": "Detector line",
+        "start": [
+          27,
+          8
+        ],
+        "end": [
+          27,
+          24
+        ],
+        "samples": 65,
+        "settling": 28,
+        "window": 8
+      }
+    ],
+    "references": [],
+    "compute_mode": "Performance",
+    "settings": {
+      "width": 32,
+      "height": 32,
+      "dx": 0.125,
+      "courant": 0.5,
+      "border_width": 3,
+      "border_rate": 2,
+      "device": "cpu",
+      "quality": "Custom",
+      "buffer_limit_mib": 512,
+      "max_axis_cells": 4096
+    },
+    "display": {
+      "view": "Field",
+      "contrast": 0.25,
+      "intensity_range": 0.0002,
+      "theme": "Dark",
+      "secondary_view": "Intensity",
+      "secondary_visible": false,
+      "text_scale": 1.0,
+      "field_scheme": "Classic",
+      "intensity_scheme": "Classic",
+      "probe_view": "Intensity"
+    },
+    "objects": [
+      {
+        "type": "SourceObject",
+        "id": "a356154e-6a58-42b8-8fc4-0995e5dc37d9",
+        "name": "Point source",
+        "start": [
+          8.0,
+          16.0
+        ],
+        "end": null,
+        "wavelength": 2.0,
+        "amplitude": 1.0,
+        "phase": 0.0,
+        "profile": "point",
+        "time": {
+          "mode": "continuous",
+          "start_time": 0.0,
+          "duration": 8.0
+        },
+        "angle": 0.0,
+        "aperture": 8.0,
+        "waist_radius": 4.0,
+        "amplitude_semantics": "integrated_forcing"
+      },
+      {
+        "type": "RasterMaskObject",
+        "id": "1c37fa1b-001a-4c95-b35a-95602c532c4a",
+        "name": "Imported mask",
+        "asset_hash": "3063987f0bcfc86407dfd49a88bafa5560f862572481403a238c1a6f1fcb4534",
+        "x": 20.0,
+        "y": 16.0,
+        "width": 2.0,
+        "height": 32.0,
+        "angle": 0.0,
+        "mode": "wall",
+        "refractive_index": 1.5,
+        "damping_rate": 0.0,
+        "lock_aspect": true
+      }
+    ],
+    "assets": {
+      "3063987f0bcfc86407dfd49a88bafa5560f862572481403a238c1a6f1fcb4534": {
+        "width": 4,
+        "height": 64,
+        "encoding": "bitpack-zlib-base64-v1",
+        "payload": "eJz7/x8BGPhB5AcGJKH/ANqeHOQ="
+      }
+    }
+  }
+}

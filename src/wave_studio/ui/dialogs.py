@@ -10,8 +10,16 @@ from .numbers import NumberBox,IntegerBox
 LABELS={'start':'Start','end':'End','x':'Centre x','y':'Centre y','width':'Width','height':'Height','radius':'Curvature radius','aperture':'Aperture','refractive_index':'Refractive index','damping_rate':'Damping / time','wavelength':'Reference wavelength','amplitude':'Forcing amplitude','phase':'Phase (degrees)','angle':'Rotation (degrees)','samples':'Spatial samples','settling':'Settling time','window':'Window duration','vertices':'Vertices: [[x, y], …]','name':'Name'}
 
 
+def property_fields(obj):
+    # SourceDialog and LensDialog own the dedicated physical-object controls.
+    hidden=set()
+    if isinstance(obj,SourceObject):hidden={'profile','time','angle','aperture','waist_radius'}
+    if isinstance(obj,LensObject):hidden={'geometry_version','shape','thickness','front','back'}
+    return tuple(f for f in fields(obj) if f.name not in hidden)
+
+
 class ObjectDialog(QDialog):
-    def __init__(self,obj,validate,parent=None):
+    def __init__(self,obj,validate,parent=None,*,timing_note=None):
         super().__init__(parent)
         self.setWindowTitle('Edit '+obj.name)
         self.obj,self.validate,self.result_object=obj,validate,None
@@ -19,7 +27,7 @@ class ObjectDialog(QDialog):
         layout=QVBoxLayout(self)
         form=QFormLayout()
         form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
-        for f in fields(obj):
+        for f in property_fields(obj):
             if f.name=='id': continue
             value=getattr(obj,f.name)
             if value is None: continue
@@ -36,6 +44,8 @@ class ObjectDialog(QDialog):
                 editor=self.number(math.degrees(value) if f.name in ('phase','angle') else value,integer=f.name=='samples')
                 label={'x':'Left x','y':'Bottom y'}.get(f.name,LABELS.get(f.name,f.name)) if isinstance(obj,WallObject) else LABELS.get(f.name,f.name)
                 self.editors[f.name]=editor; form.addRow(label,editor)
+        if timing_note:
+            note=QLabel(timing_note);note.setWordWrap(True);form.addRow(note)
         body=QWidget();body.setLayout(form);scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(body);layout.addWidget(scroll)
         self.resize(560, min(660,QApplication.primaryScreen().availableGeometry().height()-80))
         self.error=QLabel(''); self.error.setWordWrap(True); self.error.setStyleSheet('color:#dd805f');layout.addWidget(self.error)
@@ -136,7 +146,7 @@ class SettingsDialog(QDialog):
             self._setting_preset=True
             self.boxes['dx'].setValue(result.dx)
             self._setting_preset=False
-            self.error.setText(summary(settings,result.nx,result.ny)+f'\n{result.cells_per_wavelength:.1f} cells / shortest wavelength · predicted phase drift {result.phase_radians:.3f} rad over {result.path:.2f} reference lengths.')
+            self.error.setText(summary(settings,result.nx,result.ny,project=replace(self.project,settings=settings))+f'\n{result.cells_per_wavelength:.1f} cells / shortest wavelength · predicted phase drift {result.phase_radians:.3f} rad over {result.path:.2f} reference lengths.')
         except (ValueError,ZeroDivisionError) as error:self.error.setText(str(error))
 
     def apply(self):

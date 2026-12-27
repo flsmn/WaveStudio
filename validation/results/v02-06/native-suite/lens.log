@@ -1,0 +1,51 @@
+PASS cpu-biconvex
+PASS cpu-plano_convex
+PASS cpu-biconcave
+PASS cpu-plano_concave
+PASS cpu-meniscus
+PASS mps-biconvex
+PASS mps-plano_convex
+PASS mps-biconcave
+PASS mps-plano_concave
+PASS mps-meniscus
+{
+  "passed": true,
+  "application_version": "0.2.0.dev6",
+  "engine_version": "0.2.0.dev3",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "qt_platform": "cocoa",
+  "native": true,
+  "backends": [
+    "cpu",
+    "mps"
+  ],
+  "comparisons": [
+    {
+      "shape": "biconvex",
+      "steps": 192,
+      "cpu_mps_relative_l2": 1.6476345763294376e-06
+    },
+    {
+      "shape": "plano_convex",
+      "steps": 192,
+      "cpu_mps_relative_l2": 1.6523672456969507e-06
+    },
+    {
+      "shape": "biconcave",
+      "steps": 192,
+      "cpu_mps_relative_l2": 1.6813786487546167e-06
+    },
+    {
+      "shape": "plano_concave",
+      "steps": 192,
+      "cpu_mps_relative_l2": 1.6591476423855056e-06
+    },
+    {
+      "shape": "meniscus",
+      "steps": 192,
+      "cpu_mps_relative_l2": 1.6434731833214755e-06
+    }
+  ],
+  "sources_unchanged_during_run": true,
+  "scope": "Programmatic dialogs/viewport/editor/worker, all five lens forms, legacy unchanged, references/exports/offline reopen. Backend consistency only; no independent optics, human/AX, maximum-resource or bundle acceptance."
+}

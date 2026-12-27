@@ -1,0 +1,41 @@
+{
+  "scope": "V02-00 foundation only, not integrated product acceptance",
+  "date": "2026-10-19",
+  "source_pair": {
+    "wave_studio": "0.1.0",
+    "wave_simulator_2d": "0.1.0.dev5"
+  },
+  "reports": [
+    {
+      "id": "foundation-v1",
+      "outcome": "passed",
+      "path": "WaveStudio/validation/results/v02-00/foundation-v1.json",
+      "sha256": "8c693f234af6e8674b053c401da8cb2e1dedbd20ef1903a7347831c5f1db39b8"
+    },
+    {
+      "id": "pilot-v1-underresolved",
+      "outcome": "failed",
+      "path": "WaveSimulator2D/validation/results/v02-00/pilot-v1-underresolved.json",
+      "sha256": "d3245045757a3aee8b5e276a8abdb71ecc1cae727e4a4ec43a9f7c29b6f5ddcb"
+    },
+    {
+      "id": "pilot-v2",
+      "outcome": "passed",
+      "path": "WaveSimulator2D/validation/results/v02-00/pilot-v2.json",
+      "sha256": "9709e87c1f7fc4bec9c20577b71e29d174700a8a252cbfa6ef0a4096da140d69"
+    },
+    {
+      "id": "runner-v1-reconstruction",
+      "outcome": "verified",
+      "path": "WaveSimulator2D/validation/results/v02-00/runner-v1.patch",
+      "sha256": "330c3e6ddc14ef79d61da126e045764a8cefe7695233fe3de97fcf0bba0601b3"
+    }
+  ],
+  "regression": {
+    "command": "QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests ../WaveSimulator2D/tests -q",
+    "cwd": "WaveStudio",
+    "exit_code": 0,
+    "passed": 128,
+    "elapsed_seconds": 45.74
+  }
+}

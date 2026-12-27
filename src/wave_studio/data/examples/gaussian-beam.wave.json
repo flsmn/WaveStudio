@@ -1,0 +1,78 @@
+{
+  "format": "wave-studio",
+  "version": 2,
+  "project": {
+    "id": "v02-gaussian-beam",
+    "name": "Gaussian beam",
+    "reference_length": 1.0,
+    "detectors": [
+      {
+        "id": "screen",
+        "name": "Observation screen",
+        "start": [
+          38.0,
+          16.0
+        ],
+        "end": [
+          38.0,
+          32.0
+        ],
+        "samples": 129,
+        "settling": 40,
+        "window": 16
+      }
+    ],
+    "references": [],
+    "compute_mode": "Economical",
+    "settings": {
+      "width": 48,
+      "height": 48,
+      "dx": 0.125,
+      "courant": 0.5,
+      "border_width": 4,
+      "border_rate": 2,
+      "device": "cpu",
+      "quality": "Custom",
+      "buffer_limit_mib": 512,
+      "max_axis_cells": 4096
+    },
+    "display": {
+      "view": "Field",
+      "contrast": 1,
+      "intensity_range": 0.5,
+      "theme": "Dark",
+      "secondary_view": "Intensity",
+      "secondary_visible": false,
+      "text_scale": 1.0,
+      "field_scheme": "Classic",
+      "intensity_scheme": "Classic",
+      "probe_view": "Intensity"
+    },
+    "objects": [
+      {
+        "type": "SourceObject",
+        "id": "illumination",
+        "name": "Gaussian illumination",
+        "start": [
+          12.0,
+          24.0
+        ],
+        "end": null,
+        "wavelength": 2.0,
+        "amplitude": 1.0,
+        "phase": 0.0,
+        "profile": "gaussian",
+        "time": {
+          "mode": "continuous",
+          "start_time": 8.0,
+          "duration": 32.0
+        },
+        "angle": 0.2617993877991494,
+        "aperture": 24.0,
+        "waist_radius": 4.0,
+        "amplitude_semantics": "incident_field"
+      }
+    ],
+    "assets": {}
+  }
+}

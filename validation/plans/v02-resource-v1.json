@@ -1,0 +1,14 @@
+{
+  "id": "V02-00-resource-v1",
+  "decoded_axis": 4096,
+  "canonical_axis": 2048,
+  "aggregate_pixels": 16000000,
+  "history_bytes": 67108864,
+  "project_bytes": 33554432,
+  "working_bytes": 134217728,
+  "standalone_peak_rss_bytes": 402653184,
+  "spectral_tail_fraction": 0.001,
+  "minimum_cycles": 2.0,
+  "upper_bandwidth_offsets": 4.0,
+  "scope": "Standalone allocations and analytic-spectrum quadrature on M1/8 GiB. Native decoder, combined solver/UI memory, responsiveness and CPU/MPS acceptance remain A02-06. The 384 MiB RSS gate includes interpreter/numpy but excludes Qt/torch."
+}
